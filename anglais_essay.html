@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Essay Académique Anglais — Méthode Complète + Flashcards</title>
+  <meta name="description" content="Fiche bilingue ultra-complète pour rédiger un essay académique en anglais. Méthode des 5 Moves + TS-SS-EX-L + Flashcards interactives." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --surface:#0f172a;
+      --panel:#111b33;
+      --text:#e6eaf2;
+      --muted:#a3adc2;
+      --link:#7aa2ff;
+      --accent:#38bdf8;
+      --accent-2:#2dd4bf;
+      --warn:#fbbf24;
+      --ok:#34d399;
+      --danger:#fb7185;
+      --chip:#17233e;
+      --border:#1d2a44;
+      --shadow: 0 10px 28px rgba(0,0,0,.35);
+      --radius:16px;
+      --r-sm:12px;
+    }
+    [data-theme="light"]{
+      --bg:#f7fafc;
+      --surface:#ffffff;
+      --panel:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --link:#2563eb;
+      --accent:#0ea5e9;
+      --accent-2:#14b8a6;
+      --warn:#f59e0b;
+      --ok:#22c55e;
+      --danger:#f43f5e;
+      --chip:#e2e8f0;
+      --border:#e5e7eb;
+      --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0; background:var(--bg); color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+    a{color:var(--link); text-decoration:none}
+    .container{max-width:1200px; margin:28px auto 100px; padding:0 18px}
+
+    header.hero{
+      background:linear-gradient(140deg, rgba(122,162,255,.18), rgba(45,212,191,.08));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0 0 6px; font-size: clamp(22px, 4vw, 34px)}
+    .hero .sub{margin:0; color:var(--muted)}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      appearance:none; border:1px solid var(--border); background:var(--surface);
+      color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+      font-weight:700; box-shadow:var(--shadow); transition:.18s transform, .18s box-shadow, .18s background;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+    .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+    .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+    @media (min-width: 1000px){ .grid{ grid-template-columns: 420px 1fr } }
+
+    .fc-panel{
+      background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+    }
+    .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap}
+    .fc-title{margin:0; font-size:20px}
+    .meta{color:var(--muted); font-size:13px}
+    .progress{
+      height:10px; border-radius:999px; background:rgba(122,162,255,.18); overflow:hidden; border:1px solid var(--border)
+    }
+    .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+    .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap}
+    .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+      border-radius:999px; padding:6px 10px; font-weight:700; font-size:12px}
+    .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+    .toggle{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; border:1px solid var(--border); background:var(--surface)}
+    .toggle input{transform: scale(1.2)}
+    .fc-cardwrap{perspective:1100px}
+    .flashcard{
+      position:relative; width:100%; min-height:320px; border-radius:16px; border:1px solid var(--border);
+      transform-style:preserve-3d; transition: transform .6s; cursor:pointer;
+      background:linear-gradient(180deg, rgba(122,162,255,.07), rgba(45,212,191,.07));
+      box-shadow:var(--shadow);
+    }
+    .flashcard.is-flipped{ transform: rotateY(180deg) }
+    .face{
+      position:absolute; inset:0; padding:18px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; gap:10px; overflow-y:auto;
+    }
+    .face.back{ transform: rotateY(180deg) }
+    .fc-q{font-weight:800; font-size: clamp(15px, 2vw, 20px); line-height:1.4}
+    .fc-a{font-size: clamp(12px, 1.6vw, 15px); color:var(--text); white-space:pre-line; line-height:1.7}
+    .fc-hint{color:var(--muted); font-size:13px}
+    .fc-actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .btn.icon{display:inline-flex; align-items:center; gap:8px}
+    .caps{font-variant: all-small-caps; letter-spacing:.4px}
+    .key{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--chip); border:1px solid var(--border);
+      border-radius:8px; padding:2px 6px; font-size:12px; color:var(--muted)}
+
+    .card{
+      background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadow); position:relative;
+    }
+    .card h2{margin-top:0; font-size: clamp(18px, 3vw, 26px)}
+    .card h3{margin-top:18px; color:var(--accent); font-size: clamp(16px, 2.5vw, 20px)}
+    .card h4{margin-top:14px; color:var(--accent-2); font-size: clamp(14px, 2vw, 17px)}
+    .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+    .badge{display:inline-block; background:var(--chip); border:1px solid var(--border); color:var(--muted);
+      padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px; margin:6px 6px 0 0}
+    .badge.move1{background:rgba(56,189,248,.2); color:var(--accent)}
+    .badge.move2{background:rgba(45,212,191,.2); color:var(--accent-2)}
+    .badge.move3{background:rgba(251,113,133,.2); color:var(--danger)}
+    .badge.move4{background:rgba(167,139,250,.2); color:#a78bfa}
+    .badge.move5{background:rgba(251,191,36,.2); color:var(--warn)}
+    .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(56,189,248,.14), transparent);
+      padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+    .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(45,212,191,.14), transparent)}
+    .callout.warn{border-left-color:var(--danger); background:linear-gradient(90deg, rgba(251,113,133,.14), transparent)}
+    .callout.points{border-left-color:#a78bfa; background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+    .callout.tip{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+    mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+    ul,ol{margin-top:6px}
+    li{margin-bottom:8px; line-height:1.5}
+    .hr{height:1px; background:var(--border); margin:14px 0}
+    .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:13px}
+    .muted{color:var(--muted)}
+    .hidden{display:none !important}
+    .mnemo{background:var(--chip); border:1px solid var(--border); padding:12px 14px; border-radius:12px; margin:12px 0}
+    .mnemo-title{font-weight:800; color:var(--warn); margin-bottom:8px}
+    .bilingue{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin:8px 0}
+    .bilingue .en{color:var(--accent); font-weight:700}
+    .bilingue .fr{color:var(--muted); font-style:italic}
+    table{width:100%; border-collapse:collapse; margin:12px 0; font-size:14px}
+    th,td{border:1px solid var(--border); padding:10px; text-align:left}
+    th{background:var(--chip); color:var(--accent)}
+    code{background:var(--chip); padding:2px 6px; border-radius:6px; font-size:13px}
+    .phrase-box{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; margin:8px 0}
+    .phrase-box .eng{font-weight:700; color:var(--accent); font-size:15px}
+    .phrase-box .trad{color:var(--muted); font-size:13px; margin-top:4px}
+
+    @media print{
+      .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+      .grid{grid-template-columns: 1fr}
+      body{background:#fff; color:#000}
+      .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+    }
+  </style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>📝 Academic Essay in English — <span style="color:var(--link)">Méthode Complète Bilingue</span></h1>
+    <p class="sub">Fiche ultra-détaillée (5 Moves + TS-SS-EX-L) avec traductions FR + 85+ Flashcards interactives</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Bilingues</span></h2>
+        <span class="meta"><span class="key">Espace</span> flip • <span class="key">J</span> su • <span class="key">K</span> revoir • <span class="key">→</span> suivant</span>
+      </div>
+
+      <div class="score">
+        <span class="pill">Score : <b id="score">0</b></span>
+        <span class="pill">Carte : <b id="index">1</b>/<b id="total">-</b></span>
+        <span class="pill">À revoir : <b id="todo">0</b></span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️</button>
+        <button class="btn icon" id="btnFlip">🔁 Retourner</button>
+        <button class="btn icon" id="btnNext">➡️</button>
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <label class="toggle"><input type="checkbox" id="onlyTodo" /> À revoir uniquement</label>
+        <button class="btn icon" id="btnSpeak">🔊</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="card">
+          <div class="face front">
+            <div class="fc-q" id="q">…</div>
+            <div class="fc-hint muted">Clique ou <span class="key">Espace</span> pour retourner</div>
+          </div>
+          <div class="face back">
+            <div class="fc-a" id="a">…</div>
+            <div class="fc-actions">
+              <button class="btn success" id="btnKnow">👍 Su !</button>
+              <button class="btn" id="btnAgain">👀 À revoir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE COMPLÈTE ============ -->
+    <main>
+
+      <!-- SOMMAIRE -->
+      <div class="card">
+        <h2>📚 Table of Contents / Sommaire</h2>
+        <div class="toc">
+          <a href="#overview">Overview</a>
+          <a href="#move1">Move 1</a>
+          <a href="#move2">Move 2</a>
+          <a href="#move3">Move 3</a>
+          <a href="#move4">Move 4</a>
+          <a href="#move5">Move 5</a>
+          <a href="#tssel">TS-SS-EX-L</a>
+          <a href="#plan">Full Plan</a>
+          <a href="#vocab">Vocabulary</a>
+          <a href="#connectors">Connectors</a>
+          <a href="#rules">Rules</a>
+          <a href="#errors">Errors</a>
+          <a href="#express">Express Method</a>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section class="card" id="overview">
+        <div class="copybar"><button class="btn ghost" data-copy="#overview">📋</button></div>
+        <h2>🎯 Overview / Vue d'ensemble</h2>
+        
+        <div class="callout">
+          <p>Un <strong>academic essay</strong> (dissertation académique) en anglais suit une structure très précise composée de <mark>5 Moves</mark> (5 mouvements argumentatifs).</p>
+          <p>Chaque paragraphe du corps (<em>body paragraph</em>) est construit selon le modèle <mark>TS-SS-EX-L</mark>.</p>
+        </div>
+
+        <h3>What is an Academic Essay? / Qu'est-ce qu'un essay académique ?</h3>
+        <div class="bilingue">
+          <p class="en">An academic essay is a formal piece of writing that presents a structured argument or analysis on a specific topic.</p>
+          <p class="fr">→ Un essay académique est un écrit formel qui présente un argument ou une analyse structurée sur un sujet spécifique.</p>
+        </div>
+
+        <h3>The 5 Moves / Les 5 Mouvements</h3>
+        <div class="mnemo">
+          <div class="mnemo-title">🧠 Mnémotechnique : "IMRSF"</div>
+          <p><strong>I</strong>ntroduce → <strong>M</strong>otivations → <strong>R</strong>isks → <strong>S</strong>olution → <strong>F</strong>orward</p>
+          <p class="muted">Pense à : "I Must Really Study First" (Je dois vraiment étudier d'abord)</p>
+        </div>
+
+        <table>
+          <tr>
+            <th>Move</th>
+            <th>English Name</th>
+            <th>Nom français</th>
+            <th>But principal</th>
+          </tr>
+          <tr>
+            <td><span class="badge move1">1</span></td>
+            <td>Introduce the Phenomenon</td>
+            <td>Introduire le phénomène</td>
+            <td>Définir + Contextualiser</td>
+          </tr>
+          <tr>
+            <td><span class="badge move2">2</span></td>
+            <td>Present Motivations</td>
+            <td>Présenter les motivations</td>
+            <td>Expliquer pourquoi ça existe</td>
+          </tr>
+          <tr>
+            <td><span class="badge move3">3</span></td>
+            <td>State Risks / Problems</td>
+            <td>Énoncer les risques</td>
+            <td>Montrer les dangers</td>
+          </tr>
+          <tr>
+            <td><span class="badge move4">4</span></td>
+            <td>Provide Solution</td>
+            <td>Proposer une solution</td>
+            <td>Offrir une alternative</td>
+          </tr>
+          <tr>
+            <td><span class="badge move5">5</span></td>
+            <td>Forward Look</td>
+            <td>Regard vers l'avenir</td>
+            <td>Conclure + Projeter</td>
+          </tr>
+        </table>
+
+        <h3>The 3 Golden Rules / Les 3 Règles d'Or</h3>
+        <ol>
+          <li><strong>Absolute Neutrality / Neutralité absolue</strong>
+            <div class="bilingue">
+              <p class="en">Never use "I think", "I believe", "in my opinion"</p>
+              <p class="fr">→ Ne jamais utiliser "je pense", "je crois", "à mon avis"</p>
+            </div>
+          </li>
+          <li><strong>Academic Language / Langage académique</strong>
+            <div class="bilingue">
+              <p class="en">No contractions: write "do not" instead of "don't", "cannot" instead of "can't"</p>
+              <p class="fr">→ Pas de contractions : écrire "do not" au lieu de "don't", "cannot" au lieu de "can't"</p>
+            </div>
+          </li>
+          <li><strong>Clear Structure / Structure claire</strong>
+            <div class="bilingue">
+              <p class="en">Every body paragraph follows: Topic Sentence → Supporting Sentences → Example → Link</p>
+              <p class="fr">→ Chaque paragraphe du corps suit : Phrase d'accroche → Phrases de soutien → Exemple → Lien</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- MOVE 1 -->
+      <section class="card" id="move1">
+        <div class="copybar"><button class="btn ghost" data-copy="#move1">📋</button></div>
+        <h2><span class="badge move1">MOVE 1</span> Introduce the Phenomenon</h2>
+        <p class="muted">FR: Introduire le phénomène</p>
+
+        <h3>Purpose / Objectif</h3>
+        <div class="bilingue">
+          <p class="en">To define the topic, provide context, and establish why it matters today — while remaining completely neutral.</p>
+          <p class="fr">→ Définir le sujet, donner le contexte, et établir pourquoi c'est important aujourd'hui — tout en restant complètement neutre.</p>
+        </div>
+
+        <h3>What to Include / Que doit-on inclure</h3>
+        <ul>
+          <li><strong>Definition of the phenomenon</strong> (Définition du phénomène)
+            <div class="bilingue">
+              <p class="en">Clearly explain what the topic is about</p>
+              <p class="fr">→ Expliquer clairement de quoi parle le sujet</p>
+            </div>
+          </li>
+          <li><strong>Current or historical context</strong> (Contexte actuel ou historique)
+            <div class="bilingue">
+              <p class="en">When did this start? How has it evolved?</p>
+              <p class="fr">→ Quand est-ce que ça a commencé ? Comment ça a évolué ?</p>
+            </div>
+          </li>
+          <li><strong>Recent trend</strong> (Tendance récente)
+            <div class="bilingue">
+              <p class="en">Show that this is a current, relevant issue</p>
+              <p class="fr">→ Montrer que c'est un sujet actuel et pertinent</p>
+            </div>
+          </li>
+          <li><strong>Why it matters</strong> (Pourquoi c'est important)
+            <div class="bilingue">
+              <p class="en">Explain the significance for society/individuals</p>
+              <p class="fr">→ Expliquer l'importance pour la société/les individus</p>
+            </div>
+          </li>
+          <li><strong>Transition to motivations</strong> (Transition vers les motivations)
+            <div class="bilingue">
+              <p class="en">Bridge sentence leading to Move 2</p>
+              <p class="fr">→ Phrase de liaison menant au Move 2</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3>Key Phrases / Phrases clés</h3>
+        
+        <h4>For defining / Pour définir</h4>
+        <div class="phrase-box">
+          <p class="eng">[Topic] refers to...</p>
+          <p class="trad">→ [Sujet] fait référence à... / désigne...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">[Topic] is defined as...</p>
+          <p class="trad">→ [Sujet] est défini comme...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">[Topic] can be understood as...</p>
+          <p class="trad">→ [Sujet] peut être compris comme...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The term [topic] describes...</p>
+          <p class="trad">→ Le terme [sujet] décrit...</p>
+        </div>
+
+        <h4>For context / Pour le contexte</h4>
+        <div class="phrase-box">
+          <p class="eng">In recent years, there has been increasing attention to...</p>
+          <p class="trad">→ Ces dernières années, une attention croissante a été portée à...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Over the past decade, [topic] has become...</p>
+          <p class="trad">→ Au cours de la dernière décennie, [sujet] est devenu...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">This phenomenon has emerged as a significant issue in...</p>
+          <p class="trad">→ Ce phénomène est apparu comme un enjeu majeur dans...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">[Topic] has gained considerable attention due to...</p>
+          <p class="trad">→ [Sujet] a attiré une attention considérable en raison de...</p>
+        </div>
+
+        <h4>For relevance / Pour la pertinence</h4>
+        <div class="phrase-box">
+          <p class="eng">This development has raised important questions about...</p>
+          <p class="trad">→ Cette évolution a soulevé des questions importantes sur...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">[Topic] is becoming more common due to...</p>
+          <p class="trad">→ [Sujet] devient plus courant en raison de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The growing prevalence of [topic] has sparked debate about...</p>
+          <p class="trad">→ La prévalence croissante de [sujet] a suscité un débat sur...</p>
+        </div>
+
+        <h4>For transition / Pour la transition</h4>
+        <div class="phrase-box">
+          <p class="eng">To understand this phenomenon, it is essential to examine the underlying motivations.</p>
+          <p class="trad">→ Pour comprendre ce phénomène, il est essentiel d'examiner les motivations sous-jacentes.</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Several factors explain why this practice has become widespread.</p>
+          <p class="trad">→ Plusieurs facteurs expliquent pourquoi cette pratique s'est répandue.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 2 -->
+      <section class="card" id="move2">
+        <div class="copybar"><button class="btn ghost" data-copy="#move2">📋</button></div>
+        <h2><span class="badge move2">MOVE 2</span> Present Motivations</h2>
+        <p class="muted">FR: Présenter les motivations / causes</p>
+
+        <h3>Purpose / Objectif</h3>
+        <div class="bilingue">
+          <p class="en">To explain WHY the phenomenon exists — what drives people to engage in this practice or behavior.</p>
+          <p class="fr">→ Expliquer POURQUOI le phénomène existe — qu'est-ce qui pousse les gens à s'engager dans cette pratique ou ce comportement.</p>
+        </div>
+
+        <h3>What to Include / Que doit-on inclure</h3>
+        <ul>
+          <li><strong>Primary motivations</strong> (Motivations principales)
+            <div class="bilingue">
+              <p class="en">The main reasons people do this</p>
+              <p class="fr">→ Les raisons principales pour lesquelles les gens font ça</p>
+            </div>
+          </li>
+          <li><strong>Secondary motivations</strong> (Motivations secondaires)
+            <div class="bilingue">
+              <p class="en">Additional factors that contribute</p>
+              <p class="fr">→ Facteurs supplémentaires qui contribuent</p>
+            </div>
+          </li>
+          <li><strong>Economic factors</strong> (Facteurs économiques)
+            <div class="bilingue">
+              <p class="en">Cost, affordability, financial benefits</p>
+              <p class="fr">→ Coût, accessibilité financière, avantages financiers</p>
+            </div>
+          </li>
+          <li><strong>Social factors</strong> (Facteurs sociaux)
+            <div class="bilingue">
+              <p class="en">Peer pressure, social norms, belonging</p>
+              <p class="fr">→ Pression des pairs, normes sociales, appartenance</p>
+            </div>
+          </li>
+          <li><strong>Cultural factors</strong> (Facteurs culturels)
+            <div class="bilingue">
+              <p class="en">Traditions, values, beliefs</p>
+              <p class="fr">→ Traditions, valeurs, croyances</p>
+            </div>
+          </li>
+          <li><strong>Global trends</strong> (Tendances mondiales)
+            <div class="bilingue">
+              <p class="en">Worldwide patterns influencing behavior</p>
+              <p class="fr">→ Tendances mondiales influençant le comportement</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout warn">
+          <p><strong>⚠️ IMPORTANT:</strong> Remain completely neutral! You are explaining, not judging.</p>
+          <p class="muted">→ Reste complètement neutre ! Tu expliques, tu ne juges pas.</p>
+        </div>
+
+        <h3>Key Phrases / Phrases clés</h3>
+
+        <h4>For main motivations / Pour les motivations principales</h4>
+        <div class="phrase-box">
+          <p class="eng">One of the main reasons people [do this] is...</p>
+          <p class="trad">→ L'une des principales raisons pour lesquelles les gens [font cela] est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">A primary factor driving this trend is...</p>
+          <p class="trad">→ Un facteur principal à l'origine de cette tendance est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The most significant motivation appears to be...</p>
+          <p class="trad">→ La motivation la plus significative semble être...</p>
+        </div>
+
+        <h4>For additional factors / Pour les facteurs supplémentaires</h4>
+        <div class="phrase-box">
+          <p class="eng">Another factor contributing to this phenomenon is...</p>
+          <p class="trad">→ Un autre facteur contribuant à ce phénomène est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Additionally, many individuals are motivated by...</p>
+          <p class="trad">→ De plus, de nombreux individus sont motivés par...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Furthermore, [topic] is often driven by...</p>
+          <p class="trad">→ En outre, [sujet] est souvent motivé par...</p>
+        </div>
+
+        <h4>For presenting supporters' views / Pour présenter le point de vue des partisans</h4>
+        <div class="phrase-box">
+          <p class="eng">Supporters argue that...</p>
+          <p class="trad">→ Les partisans soutiennent que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Proponents of [topic] claim that...</p>
+          <p class="trad">→ Les défenseurs de [sujet] affirment que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Those who engage in this practice believe that...</p>
+          <p class="trad">→ Ceux qui s'adonnent à cette pratique croient que...</p>
+        </div>
+
+        <h4>For causes / Pour les causes</h4>
+        <div class="phrase-box">
+          <p class="eng">This trend is partly driven by...</p>
+          <p class="trad">→ Cette tendance est en partie motivée par...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">This behavior stems from...</p>
+          <p class="trad">→ Ce comportement découle de... / provient de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The rise of [topic] can be attributed to...</p>
+          <p class="trad">→ L'essor de [sujet] peut être attribué à...</p>
+        </div>
+
+        <h4>For transition to Move 3 / Pour la transition vers Move 3</h4>
+        <div class="phrase-box">
+          <p class="eng">However, despite these perceived benefits, significant concerns have emerged.</p>
+          <p class="trad">→ Cependant, malgré ces avantages perçus, des préoccupations significatives ont émergé.</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">While these motivations are understandable, they do not come without risks.</p>
+          <p class="trad">→ Bien que ces motivations soient compréhensibles, elles ne sont pas sans risques.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 3 -->
+      <section class="card" id="move3">
+        <div class="copybar"><button class="btn ghost" data-copy="#move3">📋</button></div>
+        <h2><span class="badge move3">MOVE 3</span> State Risks / Problems</h2>
+        <p class="muted">FR: Énoncer les risques / problèmes</p>
+
+        <h3>Purpose / Objectif</h3>
+        <div class="bilingue">
+          <p class="en">To present the dangers, risks, and negative consequences associated with the phenomenon.</p>
+          <p class="fr">→ Présenter les dangers, risques et conséquences négatives associés au phénomène.</p>
+        </div>
+
+        <h3>What to Include / Que doit-on inclure</h3>
+        <ul>
+          <li><strong>Main problem identified</strong> (Problème principal identifié)
+            <div class="bilingue">
+              <p class="en">The most serious issue</p>
+              <p class="fr">→ Le problème le plus grave</p>
+            </div>
+          </li>
+          <li><strong>Reasons why the problem exists</strong> (Raisons de l'existence du problème)
+            <div class="bilingue">
+              <p class="en">Root causes of the issues</p>
+              <p class="fr">→ Causes profondes des problèmes</p>
+            </div>
+          </li>
+          <li><strong>Direct risks</strong> (Risques directs)
+            <div class="bilingue">
+              <p class="en">Immediate, obvious dangers</p>
+              <p class="fr">→ Dangers immédiats et évidents</p>
+            </div>
+          </li>
+          <li><strong>Indirect risks</strong> (Risques indirects)
+            <div class="bilingue">
+              <p class="en">Secondary, less obvious consequences</p>
+              <p class="fr">→ Conséquences secondaires, moins évidentes</p>
+            </div>
+          </li>
+          <li><strong>Short-term consequences</strong> (Conséquences à court terme)
+            <div class="bilingue">
+              <p class="en">Effects that appear quickly</p>
+              <p class="fr">→ Effets qui apparaissent rapidement</p>
+            </div>
+          </li>
+          <li><strong>Long-term consequences</strong> (Conséquences à long terme)
+            <div class="bilingue">
+              <p class="en">Effects that develop over time</p>
+              <p class="fr">→ Effets qui se développent avec le temps</p>
+            </div>
+          </li>
+          <li><strong>Concrete examples</strong> (Exemples concrets)
+            <div class="bilingue">
+              <p class="en">Real cases, statistics, studies</p>
+              <p class="fr">→ Cas réels, statistiques, études</p>
+            </div>
+          </li>
+          <li><strong>Regulatory gap (if applicable)</strong> (Lacune réglementaire)
+            <div class="bilingue">
+              <p class="en">Lack of laws or oversight</p>
+              <p class="fr">→ Manque de lois ou de surveillance</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3>Key Phrases / Phrases clés</h3>
+
+        <h4>For introducing problems / Pour introduire les problèmes</h4>
+        <div class="phrase-box">
+          <p class="eng">However, this practice can create serious risks such as...</p>
+          <p class="trad">→ Cependant, cette pratique peut créer des risques sérieux tels que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">A key concern is...</p>
+          <p class="trad">→ Une préoccupation majeure est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">One significant problem associated with [topic] is...</p>
+          <p class="trad">→ Un problème significatif associé à [sujet] est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Critics point out that...</p>
+          <p class="trad">→ Les critiques soulignent que...</p>
+        </div>
+
+        <h4>For expressing concerns / Pour exprimer des inquiétudes</h4>
+        <div class="phrase-box">
+          <p class="eng">[Topic] raises serious concerns about...</p>
+          <p class="trad">→ [Sujet] soulève de sérieuses inquiétudes concernant...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">There is growing evidence that [topic] poses challenges to...</p>
+          <p class="trad">→ Il y a de plus en plus de preuves que [sujet] pose des défis à...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Research suggests that [topic] may have harmful effects on...</p>
+          <p class="trad">→ La recherche suggère que [sujet] peut avoir des effets nocifs sur...</p>
+        </div>
+
+        <h4>For consequences / Pour les conséquences</h4>
+        <div class="phrase-box">
+          <p class="eng">This can lead to..., which may result in...</p>
+          <p class="trad">→ Cela peut mener à..., ce qui peut entraîner...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">As a consequence, individuals may experience...</p>
+          <p class="trad">→ En conséquence, les individus peuvent subir...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The long-term implications include...</p>
+          <p class="trad">→ Les implications à long terme incluent...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">If left unaddressed, this could result in...</p>
+          <p class="trad">→ Si rien n'est fait, cela pourrait entraîner...</p>
+        </div>
+
+        <h4>For examples / Pour les exemples</h4>
+        <div class="phrase-box">
+          <p class="eng">For example, studies have shown that...</p>
+          <p class="trad">→ Par exemple, des études ont montré que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">A notable case is...</p>
+          <p class="trad">→ Un cas notable est...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Statistics indicate that...</p>
+          <p class="trad">→ Les statistiques indiquent que...</p>
+        </div>
+
+        <h4>For regulatory issues / Pour les problèmes de régulation</h4>
+        <div class="phrase-box">
+          <p class="eng">The lack of regulation in this area has allowed...</p>
+          <p class="trad">→ Le manque de régulation dans ce domaine a permis...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Without proper oversight, [topic] remains largely uncontrolled.</p>
+          <p class="trad">→ Sans surveillance appropriée, [sujet] reste largement incontrôlé.</p>
+        </div>
+
+        <h4>For transition to Move 4 / Pour la transition vers Move 4</h4>
+        <div class="phrase-box">
+          <p class="eng">To address these challenges, a more structured approach is necessary.</p>
+          <p class="trad">→ Pour relever ces défis, une approche plus structurée est nécessaire.</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Given these risks, it is crucial to consider alternative solutions.</p>
+          <p class="trad">→ Étant donné ces risques, il est crucial d'envisager des solutions alternatives.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 4 -->
+      <section class="card" id="move4">
+        <div class="copybar"><button class="btn ghost" data-copy="#move4">📋</button></div>
+        <h2><span class="badge move4">MOVE 4</span> Provide Solution</h2>
+        <p class="muted">FR: Proposer une solution</p>
+
+        <h3>Purpose / Objectif</h3>
+        <div class="bilingue">
+          <p class="en">To propose a realistic, structured, and credible solution to the problems identified in Move 3.</p>
+          <p class="fr">→ Proposer une solution réaliste, structurée et crédible aux problèmes identifiés dans le Move 3.</p>
+        </div>
+
+        <div class="callout warn">
+          <p><strong>⚠️ CRUCIAL:</strong> The solution MUST be realistic — no naive or fantasy proposals!</p>
+          <p class="muted">→ La solution DOIT être réaliste — pas de propositions naïves ou fantaisistes !</p>
+        </div>
+
+        <h3>What to Include / Que doit-on inclure</h3>
+        <ul>
+          <li><strong>Presentation of a credible alternative</strong> (Présentation d'une alternative crédible)
+            <div class="bilingue">
+              <p class="en">A concrete, feasible approach</p>
+              <p class="fr">→ Une approche concrète et faisable</p>
+            </div>
+          </li>
+          <li><strong>How it works</strong> (Comment ça fonctionne)
+            <div class="bilingue">
+              <p class="en">Explain the mechanism step by step</p>
+              <p class="fr">→ Expliquer le mécanisme étape par étape</p>
+            </div>
+          </li>
+          <li><strong>Why it is safer/more effective</strong> (Pourquoi c'est plus sûr/efficace)
+            <div class="bilingue">
+              <p class="en">Compare with the problematic approach</p>
+              <p class="fr">→ Comparer avec l'approche problématique</p>
+            </div>
+          </li>
+          <li><strong>Concrete steps/process</strong> (Étapes/processus concrets)
+            <div class="bilingue">
+              <p class="en">Actionable measures</p>
+              <p class="fr">→ Mesures concrètes et applicables</p>
+            </div>
+          </li>
+          <li><strong>Actors involved</strong> (Acteurs impliqués)
+            <div class="bilingue">
+              <p class="en">Experts, institutions, governments, organizations</p>
+              <p class="fr">→ Experts, institutions, gouvernements, organisations</p>
+            </div>
+          </li>
+          <li><strong>Logic and evidence</strong> (Logique et preuves)
+            <div class="bilingue">
+              <p class="en">Support your solution with reasoning or data</p>
+              <p class="fr">→ Soutenir ta solution avec du raisonnement ou des données</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3>Key Phrases / Phrases clés</h3>
+
+        <h4>For introducing solutions / Pour introduire les solutions</h4>
+        <div class="phrase-box">
+          <p class="eng">A safer alternative would be to...</p>
+          <p class="trad">→ Une alternative plus sûre serait de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">A more effective approach would be to...</p>
+          <p class="trad">→ Une approche plus efficace serait de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">One possible solution is to...</p>
+          <p class="trad">→ Une solution possible est de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">To mitigate these risks, [stakeholders] could...</p>
+          <p class="trad">→ Pour atténuer ces risques, [les parties prenantes] pourraient...</p>
+        </div>
+
+        <h4>For explaining mechanisms / Pour expliquer les mécanismes</h4>
+        <div class="phrase-box">
+          <p class="eng">In regulated settings, [measure] ensures that...</p>
+          <p class="trad">→ Dans des cadres réglementés, [mesure] garantit que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">This would work by...</p>
+          <p class="trad">→ Cela fonctionnerait en...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The process would involve...</p>
+          <p class="trad">→ Le processus impliquerait...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">This system operates through...</p>
+          <p class="trad">→ Ce système fonctionne grâce à...</p>
+        </div>
+
+        <h4>For benefits / Pour les bénéfices</h4>
+        <div class="phrase-box">
+          <p class="eng">This approach would allow..., while reducing the risk of...</p>
+          <p class="trad">→ Cette approche permettrait..., tout en réduisant le risque de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Such measures would help prevent...</p>
+          <p class="trad">→ De telles mesures aideraient à prévenir...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">By implementing [solution], it would be possible to...</p>
+          <p class="trad">→ En mettant en œuvre [solution], il serait possible de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The advantage of this approach is that...</p>
+          <p class="trad">→ L'avantage de cette approche est que...</p>
+        </div>
+
+        <h4>For actors / Pour les acteurs</h4>
+        <div class="phrase-box">
+          <p class="eng">Governments should consider implementing...</p>
+          <p class="trad">→ Les gouvernements devraient envisager de mettre en œuvre...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Educational institutions could play a role by...</p>
+          <p class="trad">→ Les établissements d'enseignement pourraient jouer un rôle en...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Healthcare professionals would be essential in...</p>
+          <p class="trad">→ Les professionnels de santé seraient essentiels pour...</p>
+        </div>
+
+        <h4>For transition to Move 5 / Pour la transition vers Move 5</h4>
+        <div class="phrase-box">
+          <p class="eng">While these solutions offer promise, their effectiveness will depend on long-term commitment.</p>
+          <p class="trad">→ Bien que ces solutions soient prometteuses, leur efficacité dépendra d'un engagement à long terme.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 5 -->
+      <section class="card" id="move5">
+        <div class="copybar"><button class="btn ghost" data-copy="#move5">📋</button></div>
+        <h2><span class="badge move5">MOVE 5</span> Forward Look / Conclusion</h2>
+        <p class="muted">FR: Regard vers l'avenir / Conclusion</p>
+
+        <h3>Purpose / Objectif</h3>
+        <div class="bilingue">
+          <p class="en">To conclude by projecting toward the future, summarizing key points, and leaving a lasting impression.</p>
+          <p class="fr">→ Conclure en projetant vers l'avenir, résumer les points clés, et laisser une impression durable.</p>
+        </div>
+
+        <h3>What to Include / Que doit-on inclure</h3>
+        <ul>
+          <li><strong>Neutral summary of key points</strong> (Résumé neutre des points essentiels)
+            <div class="bilingue">
+              <p class="en">Brief recap without repeating word for word</p>
+              <p class="fr">→ Récapitulatif bref sans répéter mot pour mot</p>
+            </div>
+          </li>
+          <li><strong>Future importance</strong> (Importance future)
+            <div class="bilingue">
+              <p class="en">Why this will matter in the years to come</p>
+              <p class="fr">→ Pourquoi cela sera important dans les années à venir</p>
+            </div>
+          </li>
+          <li><strong>Call for action</strong> (Appel à l'action)
+            <div class="bilingue">
+              <p class="en">Regulation, caution, innovation, awareness</p>
+              <p class="fr">→ Régulation, prudence, innovation, sensibilisation</p>
+            </div>
+          </li>
+          <li><strong>Balanced vision</strong> (Vision équilibrée)
+            <div class="bilingue">
+              <p class="en">Acknowledge both opportunities and precautions</p>
+              <p class="fr">→ Reconnaître à la fois les opportunités et les précautions</p>
+            </div>
+          </li>
+          <li><strong>Strong final sentence</strong> (Phrase finale forte)
+            <div class="bilingue">
+              <p class="en">Memorable closing statement</p>
+              <p class="fr">→ Déclaration de clôture mémorable</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3>Key Phrases / Phrases clés</h3>
+
+        <h4>For future projection / Pour la projection future</h4>
+        <div class="phrase-box">
+          <p class="eng">In the future, it will be important to...</p>
+          <p class="trad">→ À l'avenir, il sera important de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">As [topic] continues to evolve, society will need to...</p>
+          <p class="trad">→ Alors que [sujet] continue d'évoluer, la société devra...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Looking ahead, it is essential that...</p>
+          <p class="trad">→ En regardant vers l'avenir, il est essentiel que...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The coming years will be critical in determining...</p>
+          <p class="trad">→ Les années à venir seront cruciales pour déterminer...</p>
+        </div>
+
+        <h4>For highlighting importance / Pour souligner l'importance</h4>
+        <div class="phrase-box">
+          <p class="eng">This issue highlights the need for...</p>
+          <p class="trad">→ Cette question met en évidence le besoin de...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The significance of this topic cannot be underestimated.</p>
+          <p class="trad">→ L'importance de ce sujet ne peut être sous-estimée.</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">[Topic] will require careful consideration from all stakeholders.</p>
+          <p class="trad">→ [Sujet] nécessitera une réflexion approfondie de toutes les parties prenantes.</p>
+        </div>
+
+        <h4>For balanced conclusion / Pour une conclusion équilibrée</h4>
+        <div class="phrase-box">
+          <p class="eng">Overall, while [topic] may offer opportunities, it also requires...</p>
+          <p class="trad">→ Dans l'ensemble, bien que [sujet] puisse offrir des opportunités, il nécessite aussi...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Although [topic] presents challenges, it also offers potential benefits if managed properly.</p>
+          <p class="trad">→ Bien que [sujet] présente des défis, il offre aussi des avantages potentiels s'il est bien géré.</p>
+        </div>
+
+        <h4>For strong final statements / Pour des déclarations finales fortes</h4>
+        <div class="phrase-box">
+          <p class="eng">By adopting safer and more responsible approaches, society can...</p>
+          <p class="trad">→ En adoptant des approches plus sûres et plus responsables, la société peut...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Ultimately, the key lies in finding a balance between...</p>
+          <p class="trad">→ En fin de compte, la clé réside dans la recherche d'un équilibre entre...</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">Only through collective effort can [goal] be achieved.</p>
+          <p class="trad">→ Ce n'est que par un effort collectif que [objectif] peut être atteint.</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">The future of [topic] depends on the choices made today.</p>
+          <p class="trad">→ L'avenir de [sujet] dépend des choix faits aujourd'hui.</p>
+        </div>
+      </section>
+
+      <!-- TS-SS-EX-L -->
+      <section class="card" id="tssel">
+        <div class="copybar"><button class="btn ghost" data-copy="#tssel">📋</button></div>
+        <h2>📐 Paragraph Structure: TS — SS — EX — L</h2>
+        <p class="muted">FR: Structure de paragraphe</p>
+
+        <div class="mnemo">
+          <div class="mnemo-title">🧠 Mnémotechnique : "The Student Explains, then Links"</div>
+          <p><strong>T</strong>opic → <strong>S</strong>upport → <strong>EX</strong>ample → <strong>L</strong>ink</p>
+          <p class="muted">L'étudiant explique, puis fait le lien !</p>
+        </div>
+
+        <table>
+          <tr>
+            <th>Element</th>
+            <th>English</th>
+            <th>Français</th>
+            <th>Function / Fonction</th>
+          </tr>
+          <tr>
+            <td><strong>TS</strong></td>
+            <td>Topic Sentence</td>
+            <td>Phrase d'accroche</td>
+            <td>Presents the main idea / Présente l'idée principale</td>
+          </tr>
+          <tr>
+            <td><strong>SS</strong></td>
+            <td>Supporting Sentences</td>
+            <td>Phrases de soutien</td>
+            <td>Explains and develops / Explique et développe</td>
+          </tr>
+          <tr>
+            <td><strong>EX</strong></td>
+            <td>Example(s)</td>
+            <td>Exemple(s)</td>
+            <td>Illustrates concretely / Illustre concrètement</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>Linking Sentence</td>
+            <td>Phrase de liaison</td>
+            <td>Connects to next paragraph / Relie au paragraphe suivant</td>
+          </tr>
+        </table>
+
+        <h3>Detailed Explanation / Explication détaillée</h3>
+
+        <h4>TS — Topic Sentence</h4>
+        <div class="callout">
+          <p><strong>English:</strong> The opening sentence that introduces the main idea of the paragraph. It must be clear, neutral, direct, and contain ONLY ONE idea.</p>
+          <p><strong>Français:</strong> La phrase d'ouverture qui introduit l'idée principale du paragraphe. Elle doit être claire, neutre, directe, et contenir UNE SEULE idée.</p>
+        </div>
+        <div class="callout warn">
+          <p><strong>⚠️ Common mistake / Erreur fréquente:</strong> Mixing multiple ideas in one TS / Mélanger plusieurs idées dans un seul TS</p>
+        </div>
+
+        <h4>SS — Supporting Sentences</h4>
+        <div class="callout">
+          <p><strong>English:</strong> 2-3 sentences that explain, develop, and provide logical reasoning. They give details, mechanisms, and additional context.</p>
+          <p><strong>Français:</strong> 2-3 phrases qui expliquent, développent et fournissent un raisonnement logique. Elles donnent des détails, des mécanismes et du contexte supplémentaire.</p>
+        </div>
+
+        <h4>EX — Example(s)</h4>
+        <div class="callout">
+          <p><strong>English:</strong> Concrete illustration: real cases, statistics, studies, trends, or plausible hypothetical examples. WITHOUT an example, your argument is EMPTY.</p>
+          <p><strong>Français:</strong> Illustration concrète : cas réels, statistiques, études, tendances, ou exemples hypothétiques plausibles. SANS exemple, ton argument est VIDE.</p>
+        </div>
+
+        <h4>L — Linking Sentence</h4>
+        <div class="callout">
+          <p><strong>English:</strong> A short sentence that creates a bridge to the next paragraph. It ensures logical flow and coherence.</p>
+          <p><strong>Français:</strong> Une phrase courte qui crée un pont vers le paragraphe suivant. Elle assure la fluidité logique et la cohérence.</p>
+        </div>
+
+        <h3>Complete Example / Exemple complet</h3>
+        <div class="callout ex">
+          <p><strong>TS:</strong> <span style="color:var(--accent)">One of the main reasons people turn to this practice is convenience.</span></p>
+          <p class="muted">→ L'une des principales raisons pour lesquelles les gens se tournent vers cette pratique est la commodité.</p>
+          
+          <p><strong>SS:</strong> <span style="color:var(--accent)">Modern lifestyles often leave little time for traditional methods, and technology offers immediate solutions. Furthermore, the perceived lower cost attracts individuals with limited budgets.</span></p>
+          <p class="muted">→ Les modes de vie modernes laissent souvent peu de temps pour les méthodes traditionnelles, et la technologie offre des solutions immédiates. De plus, le coût perçu comme plus bas attire les individus aux budgets limités.</p>
+          
+          <p><strong>EX:</strong> <span style="color:var(--accent)">For instance, studies show that 60% of users cite time-saving as their primary motivation.</span></p>
+          <p class="muted">→ Par exemple, des études montrent que 60% des utilisateurs citent le gain de temps comme leur motivation principale.</p>
+          
+          <p><strong>L:</strong> <span style="color:var(--accent)">However, this convenience comes with significant drawbacks that must be examined.</span></p>
+          <p class="muted">→ Cependant, cette commodité s'accompagne d'inconvénients significatifs qui doivent être examinés.</p>
+        </div>
+      </section>
+
+      <!-- FULL PLAN -->
+      <section class="card" id="plan">
+        <div class="copybar"><button class="btn ghost" data-copy="#plan">📋</button></div>
+        <h2>📋 Complete Essay Plan / Plan complet</h2>
+        
+        <div class="callout points">
+          <p><strong>This plan is UNIVERSAL</strong> — applicable to ANY topic!</p>
+          <p class="muted">→ Ce plan est UNIVERSEL — applicable à N'IMPORTE QUEL sujet !</p>
+        </div>
+
+        <h3>⭐ INTRODUCTION (Move 1) — 1 paragraph</h3>
+        <ul>
+          <li><strong>Definition</strong> of the phenomenon / Définition du phénomène</li>
+          <li><strong>Global context</strong> / Contexte global</li>
+          <li><strong>Recent evolution</strong> / Évolution récente</li>
+          <li><strong>Why it matters today</strong> / Pourquoi c'est un enjeu actuel</li>
+          <li><strong>Transition</strong> to motivations / Transition vers les motivations</li>
+        </ul>
+
+        <h3>⭐ BODY PARAGRAPH 1 — Motivations (Move 2)</h3>
+        <ul>
+          <li><strong>TS</strong> = Why people do this / Pourquoi les gens font ça</li>
+          <li><strong>SS</strong> = Various motivations explained / Motivations variées expliquées</li>
+          <li><strong>EX</strong> = Concrete situation / Situation concrète</li>
+          <li><strong>L</strong> = Transition to risks / Transition vers les risques</li>
+        </ul>
+
+        <h3>⭐ BODY PARAGRAPH 2 — Risks (Move 3)</h3>
+        <ul>
+          <li><strong>TS</strong> = Announce the problem / Annoncer le problème</li>
+          <li><strong>SS</strong> = Explain the danger + consequences / Expliquer le danger + conséquences</li>
+          <li><strong>EX</strong> = Concrete example / Exemple concret</li>
+          <li><strong>L</strong> = Transition to solution / Transition vers la solution</li>
+        </ul>
+
+        <h3>⭐ BODY PARAGRAPH 3 — Solution (Move 4)</h3>
+        <ul>
+          <li><strong>TS</strong> = General solution / Solution générale</li>
+          <li><strong>SS</strong> = How it works + benefits / Fonctionnement + bénéfices</li>
+          <li><strong>EX</strong> = Case / illustration / Cas / illustration</li>
+          <li><strong>L</strong> = Opening to conclusion / Ouverture vers la conclusion</li>
+        </ul>
+
+        <h3>⭐ CONCLUSION (Move 5)</h3>
+        <ul>
+          <li><strong>Brief summary</strong> (without word-for-word repetition) / Résumé bref (sans répétition mot pour mot)</li>
+          <li><strong>Future necessity</strong> / Nécessité future</li>
+          <li><strong>Long-term impact</strong> / Impact à long terme</li>
+          <li><strong>Balanced vision</strong> + strong final sentence / Vision équilibrée + phrase finale forte</li>
+        </ul>
+      </section>
+
+      <!-- VOCABULARY -->
+      <section class="card" id="vocab">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocab">📋</button></div>
+        <h2>📖 Academic Vocabulary / Vocabulaire académique</h2>
+
+        <h3>For Defining / Pour définir</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>refers to</td><td>fait référence à / désigne</td></tr>
+          <tr><td>is defined as</td><td>est défini comme</td></tr>
+          <tr><td>involves</td><td>implique / comporte</td></tr>
+          <tr><td>consists of</td><td>consiste en / se compose de</td></tr>
+          <tr><td>can be understood as</td><td>peut être compris comme</td></tr>
+          <tr><td>encompasses</td><td>englobe</td></tr>
+          <tr><td>describes</td><td>décrit</td></tr>
+        </table>
+
+        <h3>For Context / Pour le contexte</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>in recent years</td><td>ces dernières années</td></tr>
+          <tr><td>over the past decade</td><td>au cours de la dernière décennie</td></tr>
+          <tr><td>has become increasingly common</td><td>est devenu de plus en plus courant</td></tr>
+          <tr><td>has gained attention</td><td>a attiré l'attention</td></tr>
+          <tr><td>is widely discussed</td><td>est largement discuté</td></tr>
+          <tr><td>has emerged as</td><td>est apparu comme</td></tr>
+          <tr><td>has grown significantly</td><td>a considérablement augmenté</td></tr>
+        </table>
+
+        <h3>For Causes / Pour les causes</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>driven by</td><td>motivé par / poussé par</td></tr>
+          <tr><td>influenced by</td><td>influencé par</td></tr>
+          <tr><td>motivated by</td><td>motivé par</td></tr>
+          <tr><td>due to</td><td>en raison de / dû à</td></tr>
+          <tr><td>as a result of</td><td>à la suite de / en conséquence de</td></tr>
+          <tr><td>stems from</td><td>découle de / provient de</td></tr>
+          <tr><td>attributed to</td><td>attribué à</td></tr>
+          <tr><td>triggered by</td><td>déclenché par</td></tr>
+        </table>
+
+        <h3>For Risks / Pour les risques</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>poses challenges</td><td>pose des défis</td></tr>
+          <tr><td>raises concerns</td><td>soulève des inquiétudes</td></tr>
+          <tr><td>can lead to</td><td>peut mener à / conduire à</td></tr>
+          <tr><td>may result in</td><td>peut entraîner / résulter en</td></tr>
+          <tr><td>has been linked to</td><td>a été lié à</td></tr>
+          <tr><td>undermines</td><td>mine / sape / compromet</td></tr>
+          <tr><td>jeopardizes</td><td>met en péril</td></tr>
+          <tr><td>exacerbates</td><td>exacerbe / aggrave</td></tr>
+        </table>
+
+        <h3>For Solutions / Pour les solutions</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>an alternative would be</td><td>une alternative serait</td></tr>
+          <tr><td>a structured approach involves</td><td>une approche structurée implique</td></tr>
+          <tr><td>can help reduce</td><td>peut aider à réduire</td></tr>
+          <tr><td>ensures that</td><td>garantit que</td></tr>
+          <tr><td>could be addressed by</td><td>pourrait être traité par</td></tr>
+          <tr><td>would mitigate</td><td>atténuerait</td></tr>
+          <tr><td>enables</td><td>permet</td></tr>
+          <tr><td>facilitates</td><td>facilite</td></tr>
+        </table>
+
+        <h3>For Conclusion / Pour conclure</h3>
+        <table>
+          <tr><th>English</th><th>Français</th></tr>
+          <tr><td>in the future</td><td>à l'avenir</td></tr>
+          <tr><td>overall</td><td>dans l'ensemble / globalement</td></tr>
+          <tr><td>highlights the need for</td><td>met en évidence le besoin de</td></tr>
+          <tr><td>will require careful consideration</td><td>nécessitera une réflexion approfondie</td></tr>
+          <tr><td>ultimately</td><td>en fin de compte / finalement</td></tr>
+          <tr><td>in summary</td><td>en résumé</td></tr>
+          <tr><td>to conclude</td><td>pour conclure</td></tr>
+        </table>
+      </section>
+
+      <!-- CONNECTORS -->
+      <section class="card" id="connectors">
+        <div class="copybar"><button class="btn ghost" data-copy="#connectors">📋</button></div>
+        <h2>🔗 Essential Connectors / Connecteurs essentiels</h2>
+
+        <div class="mnemo">
+          <div class="mnemo-title">🧠 Mnémotechnique : "CADEC"</div>
+          <p><strong>C</strong>ause → <strong>A</strong>ddition → <strong>D</strong>ifference → <strong>E</strong>xample → <strong>C</strong>onclusion</p>
+          <p class="muted">Les 5 familles de connecteurs à maîtriser !</p>
+        </div>
+
+        <h3>Cause → Consequence / Cause → Conséquence</h3>
+        <table>
+          <tr><th>English</th><th>Français</th><th>Position</th></tr>
+          <tr><td>because</td><td>parce que</td><td>mid-sentence</td></tr>
+          <tr><td>due to</td><td>en raison de</td><td>mid-sentence</td></tr>
+          <tr><td>therefore</td><td>par conséquent / donc</td><td>start of sentence</td></tr>
+          <tr><td>as a result</td><td>en conséquence</td><td>start of sentence</td></tr>
+          <tr><td>consequently</td><td>par conséquent</td><td>start of sentence</td></tr>
+          <tr><td>thus</td><td>ainsi</td><td>start of sentence</td></tr>
+          <tr><td>hence</td><td>d'où / par conséquent</td><td>start of sentence</td></tr>
+        </table>
+
+        <h3>Addition / Addition</h3>
+        <table>
+          <tr><th>English</th><th>Français</th><th>Usage</th></tr>
+          <tr><td>furthermore</td><td>de plus / en outre</td><td>formal, start</td></tr>
+          <tr><td>in addition</td><td>de plus / en plus</td><td>formal, start</td></tr>
+          <tr><td>moreover</td><td>de plus / qui plus est</td><td>formal, start</td></tr>
+          <tr><td>additionally</td><td>de plus / en outre</td><td>formal, start</td></tr>
+          <tr><td>also</td><td>aussi / également</td><td>less formal</td></tr>
+          <tr><td>besides</td><td>en outre / par ailleurs</td><td>informal</td></tr>
+        </table>
+
+        <h3>Contrast / Contraste</h3>
+        <table>
+          <tr><th>English</th><th>Français</th><th>Usage</th></tr>
+          <tr><td>however</td><td>cependant / toutefois</td><td>start of new sentence</td></tr>
+          <tr><td>nevertheless</td><td>néanmoins</td><td>formal, start</td></tr>
+          <tr><td>on the other hand</td><td>d'un autre côté</td><td>presenting alternative</td></tr>
+          <tr><td>although</td><td>bien que / quoique</td><td>same sentence, concession</td></tr>
+          <tr><td>despite</td><td>malgré</td><td>+ noun/gerund</td></tr>
+          <tr><td>whereas</td><td>alors que / tandis que</td><td>direct comparison</td></tr>
+          <tr><td>while</td><td>tandis que / alors que</td><td>softer contrast</td></tr>
+        </table>
+
+        <h3>Illustration / Illustration</h3>
+        <table>
+          <tr><th>English</th><th>Français</th><th>Usage</th></tr>
+          <tr><td>for example</td><td>par exemple</td><td>most common</td></tr>
+          <tr><td>for instance</td><td>par exemple</td><td>slightly more formal</td></tr>
+          <tr><td>such as</td><td>tel que / comme</td><td>mid-sentence, before list</td></tr>
+          <tr><td>to illustrate</td><td>pour illustrer</td><td>formal</td></tr>
+          <tr><td>namely</td><td>à savoir</td><td>specific identification</td></tr>
+          <tr><td>including</td><td>y compris / incluant</td><td>non-exhaustive list</td></tr>
+
+          Tu as raison ! Le code HTML s'était arrêté au milieu de la section des connecteurs. 
+
+Voici ce que tu dois ajouter **juste après** ce que tu as montré (après la ligne `<tr><td>including</td><td>y compris / incluant</td><td>non-exhaustive list</td></tr>`) :
+
+```html
+        </table>
+
+        <h3>Conclusion / Conclusion</h3>
+        <table>
+          <tr><th>English</th><th>Français</th><th>Usage</th></tr>
+          <tr><td>in conclusion</td><td>en conclusion</td><td>most common</td></tr>
+          <tr><td>overall</td><td>dans l'ensemble</td><td>summary</td></tr>
+          <tr><td>ultimately</td><td>en fin de compte</td><td>final point</td></tr>
+          <tr><td>to sum up</td><td>pour résumer</td><td>summary</td></tr>
+          <tr><td>in summary</td><td>en résumé</td><td>formal</td></tr>
+          <tr><td>to conclude</td><td>pour conclure</td><td>formal</td></tr>
+        </table>
+      </section>
+
+      <!-- RULES -->
+      <section class="card" id="rules">
+        <div class="copybar"><button class="btn ghost" data-copy="#rules">📋</button></div>
+        <h2>✅ Rules / Règles à respecter</h2>
+
+        <h3>The 3 Golden Rules / Les 3 Règles d'Or</h3>
+        <div class="callout">
+          <p><strong>1. Absolute Neutrality / Neutralité absolue</strong></p>
+          <div class="bilingue">
+            <p class="en">Never write: "I think", "I believe", "In my opinion", "I feel"</p>
+            <p class="fr">→ Ne jamais écrire : "Je pense", "Je crois", "À mon avis", "Je ressens"</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p><strong>2. Academic Language / Langage académique</strong></p>
+          <div class="bilingue">
+            <p class="en">No contractions: "do not" (not "don't"), "cannot" (not "can't"), "will not" (not "won't")</p>
+            <p class="fr">→ Pas de contractions : "do not" (pas "don't"), "cannot" (pas "can't"), "will not" (pas "won't")</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p><strong>3. Clear Structure / Structure claire</strong></p>
+          <div class="bilingue">
+            <p class="en">Every body paragraph must follow: TS → SS → EX → L</p>
+            <p class="fr">→ Chaque paragraphe du corps doit suivre : TS → SS → EX → L</p>
+          </div>
+        </div>
+
+        <h3>What the Professor Wants to See / Ce que le prof veut voir</h3>
+        <ul>
+          <li><strong>Neutrality</strong> — No personal opinions / Pas d'opinions personnelles</li>
+          <li><strong>Academic register</strong> — Formal vocabulary / Vocabulaire formel</li>
+          <li><strong>Clear paragraphs</strong> — TS + SS + EX + L structure</li>
+          <li><strong>Smart connectors</strong> — Variety and precision / Variété et précision</li>
+          <li><strong>Realistic solutions</strong> — No naive proposals / Pas de propositions naïves</li>
+          <li><strong>Future-oriented conclusion</strong> — Prospective vision / Vision prospective</li>
+          <li><strong>Concrete examples</strong> — In every body paragraph / Dans chaque paragraphe du corps</li>
+        </ul>
+      </section>
+
+      <!-- ERRORS -->
+      <section class="card" id="errors">
+        <div class="copybar"><button class="btn ghost" data-copy="#errors">📋</button></div>
+        <h2>❌ Forbidden Errors / Erreurs interdites</h2>
+
+        <div class="callout warn">
+          <h3>10 Things You Must NEVER Do / 10 choses à ne JAMAIS faire</h3>
+          <ol>
+            <li><strong>"I think", "I believe", "maybe"</strong>
+              <p class="muted">→ Remplacer par : "Research suggests...", "Studies indicate..."</p>
+            </li>
+            <li><strong>Personal opinions / Avis personnels</strong>
+              <p class="muted">→ Rester objectif et factuel</p>
+            </li>
+            <li><strong>Unrealistic solutions / Solutions irréalistes</strong>
+              <p class="muted">→ Proposer des solutions concrètes et faisables</p>
+            </li>
+            <li><strong>Contractions (don't, won't, can't)</strong>
+              <p class="muted">→ Écrire en toutes lettres : do not, will not, cannot</p>
+            </li>
+            <li><strong>Paragraphs without examples / Paragraphes sans exemples</strong>
+              <p class="muted">→ Chaque paragraphe DOIT avoir un exemple concret</p>
+            </li>
+            <li><strong>Vague language ("it is good", "it is bad")</strong>
+              <p class="muted">→ Être précis et spécifique</p>
+            </li>
+            <li><strong>Repeating the same argument / Répéter le même argument</strong>
+              <p class="muted">→ Varier les points et les angles</p>
+            </li>
+            <li><strong>Multiple ideas in one TS / Plusieurs idées dans un TS</strong>
+              <p class="muted">→ UN Topic Sentence = UNE seule idée</p>
+            </li>
+            <li><strong>Forgetting the Linking Sentence / Oublier la phrase de liaison</strong>
+              <p class="muted">→ Toujours terminer par une transition</p>
+            </li>
+            <li><strong>Conclusion without future vision / Conclusion sans vision future</strong>
+              <p class="muted">→ Toujours projeter vers l'avenir</p>
+            </li>
+          </ol>
+        </div>
+
+        <h3>Forbidden Expressions / Expressions interdites</h3>
+        <table>
+          <tr><th>❌ Forbidden / Interdit</th><th>✅ Use Instead / Utiliser à la place</th></tr>
+          <tr><td>I think</td><td>Research suggests / It can be argued</td></tr>
+          <tr><td>I believe</td><td>Evidence indicates / Studies show</td></tr>
+          <tr><td>In my opinion</td><td>It appears that / It is evident that</td></tr>
+          <tr><td>don't</td><td>do not</td></tr>
+          <tr><td>can't</td><td>cannot</td></tr>
+          <tr><td>won't</td><td>will not</td></tr>
+          <tr><td>it is good</td><td>it is beneficial / advantageous</td></tr>
+          <tr><td>it is bad</td><td>it is detrimental / harmful</td></tr>
+          <tr><td>a lot of</td><td>many / numerous / a significant number of</td></tr>
+          <tr><td>things</td><td>factors / aspects / elements</td></tr>
+        </table>
+      </section>
+
+      <!-- EXPRESS METHOD -->
+      <section class="card" id="express">
+        <div class="copybar"><button class="btn ghost" data-copy="#express">📋</button></div>
+        <h2>⚡ Express Method / Méthode Express</h2>
+
+        <div class="mnemo">
+          <div class="mnemo-title">🧠 5 Questions Before Writing / 5 Questions avant d'écrire</div>
+          <ol>
+            <li><strong>What is it?</strong> / C'est quoi ? → Move 1 (definition + context)</li>
+            <li><strong>Why does it exist?</strong> / Pourquoi ça existe ? → Move 2 (2+ motivations)</li>
+            <li><strong>What are the problems?</strong> / Quels problèmes ? → Move 3 (2+ risks)</li>
+            <li><strong>What solution?</strong> / Quelle solution ? → Move 4 (1 realistic solution)</li>
+            <li><strong>What next?</strong> / Et après ? → Move 5 (future vision)</li>
+          </ol>
+        </div>
+
+        <h3>Universal Starting Formula / Formule de départ universelle</h3>
+        <div class="phrase-box">
+          <p class="eng">"[Topic] refers to [simple definition]. In recent years, this phenomenon has gained considerable attention due to [reason]. This development has raised important questions about [issue]. To understand [topic], it is essential to examine the underlying motivations."</p>
+          <p class="trad">→ "[Sujet] désigne [définition simple]. Ces dernières années, ce phénomène a attiré une attention considérable en raison de [raison]. Cette évolution a soulevé des questions importantes sur [enjeu]. Pour comprendre [sujet], il est essentiel d'examiner les motivations sous-jacentes."</p>
+        </div>
+
+        <h3>Final Checklist / Checklist finale</h3>
+        <div class="callout points">
+          <ul>
+            <li>☐ Each paragraph has a clear TS? / Chaque paragraphe a un TS clair ?</li>
+            <li>☐ Each paragraph has at least 1 example? / Chaque paragraphe a au moins 1 exemple ?</li>
+            <li>☐ Each paragraph ends with a transition? / Chaque paragraphe se termine par une transition ?</li>
+            <li>☐ No "I think" or personal opinion? / Aucun "I think" ou opinion personnelle ?</li>
+            <li>☐ No contractions? / Aucune contraction ?</li>
+            <li>☐ The solution is realistic? / La solution est réaliste ?</li>
+            <li>☐ The conclusion mentions the future? / La conclusion parle du futur ?</li>
+            <li>☐ Connectors are varied? / Les connecteurs sont variés ?</li>
+            <li>☐ Vocabulary is academic? / Le vocabulaire est académique ?</li>
+            <li>☐ TS-SS-EX-L structure is followed? / La structure TS-SS-EX-L est respectée ?</li>
+          </ul>
+        </div>
+
+        <h3>Universal Closing Formulas / Formules de clôture universelles</h3>
+        <div class="phrase-box">
+          <p class="eng">"The future of [topic] depends on the choices made today."</p>
+          <p class="trad">→ "L'avenir de [sujet] dépend des choix faits aujourd'hui."</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">"Only through collective effort can [goal] be achieved."</p>
+          <p class="trad">→ "Ce n'est que par un effort collectif que [objectif] peut être atteint."</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">"Ultimately, the key lies in finding a balance between [X] and [Y]."</p>
+          <p class="trad">→ "En fin de compte, la clé réside dans la recherche d'un équilibre entre [X] et [Y]."</p>
+        </div>
+        <div class="phrase-box">
+          <p class="eng">"By adopting safer and more responsible approaches, society can benefit while minimizing potential harm."</p>
+          <p class="trad">→ "En adoptant des approches plus sûres et plus responsables, la société peut en bénéficier tout en minimisant les risques potentiels."</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+/* =============================
+   UTILITAIRES / UI
+   ============================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+$('#toggleTheme')?.addEventListener('click', ()=>{
+  const cur = document.body.getAttribute('data-theme');
+  document.body.setAttribute('data-theme', cur==='light' ? 'dark' : 'light');
+});
+
+$('#btnPrint')?.addEventListener('click', ()=> window.print());
+$('#btnScrollFC')?.addEventListener('click', ()=> $('#flashcards')?.scrollIntoView({behavior:'smooth', block:'start'}));
+
+$$('[data-copy]').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const sel = btn.getAttribute('data-copy');
+    const el = document.querySelector(sel);
+    if(!el) return;
+    try{
+      await navigator.clipboard.writeText(el.innerText.trim());
+      btn.textContent='✅ Copié !';
+      setTimeout(()=>btn.textContent='📋',1200);
+    }catch(e){
+      btn.textContent='❌';
+      setTimeout(()=>btn.textContent='📋',1200);
+    }
+  });
+});
+
+/* =============================
+   FLASHCARDS — DONNÉES COMPLÈTES
+   ============================= */
+const CARDS = [
+  // ==========================================
+  // STRUCTURE GÉNÉRALE - LES 5 MOVES
+  // ==========================================
+  {
+    q: "Quels sont les 5 MOVES d'un essay académique en anglais ?",
+    a: `1️⃣ MOVE 1 — Introduce the Phenomenon
+   → Introduire le phénomène (définition + contexte)
+
+2️⃣ MOVE 2 — Present Motivations
+   → Présenter les motivations (pourquoi ça existe)
+
+3️⃣ MOVE 3 — State Risks / Problems
+   → Énoncer les risques et problèmes
+
+4️⃣ MOVE 4 — Provide Solution
+   → Proposer une solution réaliste
+
+5️⃣ MOVE 5 — Forward Look
+   → Regard vers l'avenir (conclusion)`
+  },
+  {
+    q: "Quelle est la mnémotechnique pour retenir les 5 Moves ?",
+    a: `🧠 "IMRSF" = I Must Really Study First
+
+I = Introduce (Introduire)
+M = Motivations (Motivations)
+R = Risks (Risques)
+S = Solution (Solution)
+F = Forward (Avenir)
+
+→ "Je dois vraiment étudier d'abord !"`
+  },
+  {
+    q: "Quelles sont les 3 règles d'or d'un essay académique ?",
+    a: `1️⃣ NEUTRALITÉ ABSOLUE
+   → Jamais "I think", "I believe", "in my opinion"
+   → Ne jamais donner son avis personnel
+
+2️⃣ LANGAGE ACADÉMIQUE
+   → Pas de contractions : "do not" (pas "don't")
+   → "cannot" (pas "can't"), "will not" (pas "won't")
+
+3️⃣ STRUCTURE CLAIRE
+   → Chaque paragraphe suit : TS → SS → EX → L`
+  },
+  {
+    q: "Pourquoi ne doit-on JAMAIS utiliser 'I think' dans un essay académique ?",
+    a: `❌ INTERDIT car :
+
+→ Un essay académique est OBJECTIF
+
+→ On présente des FAITS, des ANALYSES, des PREUVES
+
+→ Jamais d'avis personnel !
+
+✅ ALTERNATIVES :
+• "Research suggests that..."
+• "Studies indicate that..."
+• "It can be argued that..."
+• "Evidence shows that..."`
+  },
+  {
+    q: "Pourquoi éviter les contractions dans un essay académique ?",
+    a: `Les contractions sont du langage INFORMEL
+
+❌ INTERDIT :
+• don't → ✅ do not
+• won't → ✅ will not
+• can't → ✅ cannot
+• isn't → ✅ is not
+• wouldn't → ✅ would not
+• shouldn't → ✅ should not
+
+→ L'essay académique exige un registre FORMEL`
+  },
+
+  // ==========================================
+  // MOVE 1 — INTRODUCE THE PHENOMENON
+  // ==========================================
+  {
+    q: "MOVE 1 : Quel est l'objectif ?",
+    a: `🎯 OBJECTIF DU MOVE 1 :
+
+→ DÉFINIR le sujet/phénomène
+
+→ Donner le CONTEXTE (actuel ou historique)
+
+→ Montrer la TENDANCE récente
+
+→ Expliquer POURQUOI c'est pertinent aujourd'hui
+
+→ Faire la TRANSITION vers Move 2
+
+⚠️ RESTER COMPLÈTEMENT NEUTRE !`
+  },
+  {
+    q: "MOVE 1 : Que doit-on inclure ? (5 éléments)",
+    a: `📋 À INCLURE DANS LE MOVE 1 :
+
+1️⃣ Definition of the phenomenon
+   → Définition claire du phénomène
+
+2️⃣ Current or historical context
+   → Contexte actuel ou historique
+
+3️⃣ Recent trend
+   → Tendance récente ("In recent years...")
+
+4️⃣ Why it matters
+   → Pourquoi c'est important aujourd'hui
+
+5️⃣ Transition to motivations
+   → Phrase de liaison vers Move 2`
+  },
+  {
+    q: "MOVE 1 — Comment DÉFINIR un phénomène ? (4 phrases EN + FR)",
+    a: `📝 PHRASES POUR DÉFINIR :
+
+1️⃣ "[Topic] refers to..."
+   → [Sujet] fait référence à... / désigne...
+
+2️⃣ "[Topic] is defined as..."
+   → [Sujet] est défini comme...
+
+3️⃣ "[Topic] can be understood as..."
+   → [Sujet] peut être compris comme...
+
+4️⃣ "The term [topic] describes..."
+   → Le terme [sujet] décrit...`
+  },
+  {
+    q: "MOVE 1 — Comment donner le CONTEXTE ? (4 phrases EN + FR)",
+    a: `📝 PHRASES POUR LE CONTEXTE :
+
+1️⃣ "In recent years, there has been increasing attention to..."
+   → Ces dernières années, une attention croissante a été portée à...
+
+2️⃣ "Over the past decade, [topic] has become..."
+   → Au cours de la dernière décennie, [sujet] est devenu...
+
+3️⃣ "This phenomenon has emerged as a significant issue in..."
+   → Ce phénomène est apparu comme un enjeu majeur dans...
+
+4️⃣ "[Topic] has gained considerable attention due to..."
+   → [Sujet] a attiré une attention considérable en raison de...`
+  },
+  {
+    q: "MOVE 1 — Comment montrer la PERTINENCE ? (3 phrases EN + FR)",
+    a: `📝 PHRASES POUR LA PERTINENCE :
+
+1️⃣ "This development has raised important questions about..."
+   → Cette évolution a soulevé des questions importantes sur...
+
+2️⃣ "[Topic] is becoming more common due to..."
+   → [Sujet] devient plus courant en raison de...
+
+3️⃣ "The growing prevalence of [topic] has sparked debate about..."
+   → La prévalence croissante de [sujet] a suscité un débat sur...`
+  },
+  {
+    q: "MOVE 1 — Comment faire la TRANSITION vers Move 2 ? (EN + FR)",
+    a: `📝 PHRASES DE TRANSITION MOVE 1 → MOVE 2 :
+
+1️⃣ "To understand this phenomenon, it is essential to examine the underlying motivations."
+   → Pour comprendre ce phénomène, il est essentiel d'examiner les motivations sous-jacentes.
+
+2️⃣ "Several factors explain why this practice has become widespread."
+   → Plusieurs facteurs expliquent pourquoi cette pratique s'est répandue.
+
+3️⃣ "Understanding the reasons behind this trend requires examining multiple factors."
+   → Comprendre les raisons de cette tendance nécessite d'examiner plusieurs facteurs.`
+  },
+
+  // ==========================================
+  // MOVE 2 — PRESENT MOTIVATIONS
+  // ==========================================
+  {
+    q: "MOVE 2 : Quel est l'objectif ?",
+    a: `🎯 OBJECTIF DU MOVE 2 :
+
+→ Expliquer POURQUOI le phénomène existe
+
+→ Qu'est-ce qui POUSSE les gens à faire ça ?
+
+→ Quelles sont les CAUSES ?
+
+⚠️ NEUTRALITÉ TOTALE !
+   Tu EXPLIQUES, tu ne JUGES PAS !`
+  },
+  {
+    q: "MOVE 2 : Que doit-on inclure ? (6 éléments)",
+    a: `📋 À INCLURE DANS LE MOVE 2 :
+
+1️⃣ Primary motivations
+   → Motivations principales
+
+2️⃣ Secondary motivations
+   → Motivations secondaires
+
+3️⃣ Economic factors
+   → Facteurs économiques (coût, accessibilité)
+
+4️⃣ Social factors
+   → Facteurs sociaux (pression des pairs, normes)
+
+5️⃣ Cultural factors
+   → Facteurs culturels (traditions, valeurs)
+
+6️⃣ Global trends
+   → Tendances mondiales`
+  },
+  {
+    q: "MOVE 2 — Phrases pour les MOTIVATIONS PRINCIPALES ? (EN + FR)",
+    a: `📝 PHRASES POUR MOTIVATIONS PRINCIPALES :
+
+1️⃣ "One of the main reasons people [do this] is..."
+   → L'une des principales raisons pour lesquelles les gens [font cela] est...
+
+2️⃣ "A primary factor driving this trend is..."
+   → Un facteur principal à l'origine de cette tendance est...
+
+3️⃣ "The most significant motivation appears to be..."
+   → La motivation la plus significative semble être...
+
+4️⃣ "The key driver behind [topic] is..."
+   → Le moteur principal derrière [sujet] est...`
+  },
+  {
+    q: "MOVE 2 — Phrases pour les FACTEURS SUPPLÉMENTAIRES ? (EN + FR)",
+    a: `📝 PHRASES POUR FACTEURS SUPPLÉMENTAIRES :
+
+1️⃣ "Another factor contributing to this phenomenon is..."
+   → Un autre facteur contribuant à ce phénomène est...
+
+2️⃣ "Additionally, many individuals are motivated by..."
+   → De plus, de nombreux individus sont motivés par...
+
+3️⃣ "Furthermore, [topic] is often driven by..."
+   → En outre, [sujet] est souvent motivé par...
+
+4️⃣ "A secondary consideration is..."
+   → Une considération secondaire est...`
+  },
+  {
+    q: "MOVE 2 — Phrases pour le POINT DE VUE DES PARTISANS ? (EN + FR)",
+    a: `📝 PHRASES POUR LES PARTISANS :
+
+1️⃣ "Supporters argue that..."
+   → Les partisans soutiennent que...
+
+2️⃣ "Proponents of [topic] claim that..."
+   → Les défenseurs de [sujet] affirment que...
+
+3️⃣ "Those who engage in this practice believe that..."
+   → Ceux qui s'adonnent à cette pratique croient que...
+
+4️⃣ "Advocates suggest that..."
+   → Les défenseurs suggèrent que...`
+  },
+  {
+    q: "MOVE 2 — Phrases pour les CAUSES ? (EN + FR)",
+    a: `📝 PHRASES POUR LES CAUSES :
+
+1️⃣ "This trend is partly driven by..."
+   → Cette tendance est en partie motivée par...
+
+2️⃣ "This behavior stems from..."
+   → Ce comportement découle de... / provient de...
+
+3️⃣ "The rise of [topic] can be attributed to..."
+   → L'essor de [sujet] peut être attribué à...
+
+4️⃣ "[Topic] has emerged as a result of..."
+   → [Sujet] est apparu à la suite de...`
+  },
+  {
+    q: "MOVE 2 — Comment faire la TRANSITION vers Move 3 ? (EN + FR)",
+    a: `📝 PHRASES DE TRANSITION MOVE 2 → MOVE 3 :
+
+1️⃣ "However, despite these perceived benefits, significant concerns have emerged."
+   → Cependant, malgré ces avantages perçus, des préoccupations significatives ont émergé.
+
+2️⃣ "While these motivations are understandable, they do not come without risks."
+   → Bien que ces motivations soient compréhensibles, elles ne sont pas sans risques.
+
+3️⃣ "Nevertheless, this phenomenon raises serious questions."
+   → Néanmoins, ce phénomène soulève de sérieuses questions.`
+  },
+
+  // ==========================================
+  // MOVE 3 — STATE RISKS / PROBLEMS
+  // ==========================================
+  {
+    q: "MOVE 3 : Quel est l'objectif ?",
+    a: `🎯 OBJECTIF DU MOVE 3 :
+
+→ Présenter les DANGERS et RISQUES
+
+→ Montrer les CONSÉQUENCES NÉGATIVES
+
+→ Donner des EXEMPLES CONCRETS
+
+→ Identifier les lacunes réglementaires si applicable`
+  },
+  {
+    q: "MOVE 3 : Que doit-on inclure ? (8 éléments)",
+    a: `📋 À INCLURE DANS LE MOVE 3 :
+
+1️⃣ Main problem identified
+   → Problème principal identifié
+
+2️⃣ Reasons why the problem exists
+   → Raisons de l'existence du problème
+
+3️⃣ Direct risks
+   → Risques directs (immédiats, évidents)
+
+4️⃣ Indirect risks
+   → Risques indirects (secondaires)
+
+5️⃣ Short-term consequences
+   → Conséquences à court terme
+
+6️⃣ Long-term consequences
+   → Conséquences à long terme
+
+7️⃣ Concrete examples
+   → Exemples concrets (OBLIGATOIRE !)
+
+8️⃣ Regulatory gap
+   → Lacune réglementaire (si applicable)`
+  },
+  {
+    q: "MOVE 3 — Phrases pour INTRODUIRE LES PROBLÈMES ? (EN + FR)",
+    a: `📝 PHRASES POUR INTRODUIRE LES PROBLÈMES :
+
+1️⃣ "However, this practice can create serious risks such as..."
+   → Cependant, cette pratique peut créer des risques sérieux tels que...
+
+2️⃣ "A key concern is..."
+   → Une préoccupation majeure est...
+
+3️⃣ "One significant problem associated with [topic] is..."
+   → Un problème significatif associé à [sujet] est...
+
+4️⃣ "Critics point out that..."
+   → Les critiques soulignent que...`
+  },
+  {
+    q: "MOVE 3 — Phrases pour EXPRIMER DES INQUIÉTUDES ? (EN + FR)",
+    a: `📝 PHRASES POUR LES INQUIÉTUDES :
+
+1️⃣ "[Topic] raises serious concerns about..."
+   → [Sujet] soulève de sérieuses inquiétudes concernant...
+
+2️⃣ "There is growing evidence that [topic] poses challenges to..."
+   → Il y a de plus en plus de preuves que [sujet] pose des défis à...
+
+3️⃣ "Research suggests that [topic] may have harmful effects on..."
+   → La recherche suggère que [sujet] peut avoir des effets nocifs sur...
+
+4️⃣ "Experts warn that..."
+   → Les experts avertissent que...`
+  },
+  {
+    q: "MOVE 3 — Phrases pour les CONSÉQUENCES ? (EN + FR)",
+    a: `📝 PHRASES POUR LES CONSÉQUENCES :
+
+1️⃣ "This can lead to..., which may result in..."
+   → Cela peut mener à..., ce qui peut entraîner...
+
+2️⃣ "As a consequence, individuals may experience..."
+   → En conséquence, les individus peuvent subir...
+
+3️⃣ "The long-term implications include..."
+   → Les implications à long terme incluent...
+
+4️⃣ "If left unaddressed, this could result in..."
+   → Si rien n'est fait, cela pourrait entraîner...`
+  },
+  {
+    q: "MOVE 3 — Phrases pour les EXEMPLES ? (EN + FR)",
+    a: `📝 PHRASES POUR LES EXEMPLES :
+
+1️⃣ "For example, studies have shown that..."
+   → Par exemple, des études ont montré que...
+
+2️⃣ "A notable case is..."
+   → Un cas notable est...
+
+3️⃣ "Statistics indicate that..."
+   → Les statistiques indiquent que...
+
+4️⃣ "Research conducted by [source] found that..."
+   → Une recherche menée par [source] a révélé que...
+
+5️⃣ "To illustrate, [example]..."
+   → Pour illustrer, [exemple]...`
+  },
+  {
+    q: "MOVE 3 — Phrases pour les PROBLÈMES DE RÉGULATION ? (EN + FR)",
+    a: `📝 PHRASES POUR LA RÉGULATION :
+
+1️⃣ "The lack of regulation in this area has allowed..."
+   → Le manque de régulation dans ce domaine a permis...
+
+2️⃣ "Without proper oversight, [topic] remains largely uncontrolled."
+   → Sans surveillance appropriée, [sujet] reste largement incontrôlé.
+
+3️⃣ "Current legislation fails to address..."
+   → La législation actuelle ne parvient pas à traiter...
+
+4️⃣ "The absence of clear guidelines has led to..."
+   → L'absence de directives claires a conduit à...`
+  },
+  {
+    q: "MOVE 3 — Comment faire la TRANSITION vers Move 4 ? (EN + FR)",
+    a: `📝 PHRASES DE TRANSITION MOVE 3 → MOVE 4 :
+
+1️⃣ "To address these challenges, a more structured approach is necessary."
+   → Pour relever ces défis, une approche plus structurée est nécessaire.
+
+2️⃣ "Given these risks, it is crucial to consider alternative solutions."
+   → Étant donné ces risques, il est crucial d'envisager des solutions alternatives.
+
+3️⃣ "These problems call for immediate action."
+   → Ces problèmes appellent une action immédiate.`
+  },
+
+  // ==========================================
+  // MOVE 4 — PROVIDE SOLUTION
+  // ==========================================
+  {
+    q: "MOVE 4 : Quel est l'objectif ?",
+    a: `🎯 OBJECTIF DU MOVE 4 :
+
+→ Proposer une solution RÉALISTE
+
+→ Expliquer COMMENT ça fonctionne
+
+→ Montrer POURQUOI c'est plus sûr/efficace
+
+→ Identifier les ACTEURS impliqués
+
+⚠️ CRUCIAL : La solution doit être CRÉDIBLE !
+   Pas de propositions naïves ou fantaisistes !`
+  },
+  {
+    q: "MOVE 4 : Que doit-on inclure ? (6 éléments)",
+    a: `📋 À INCLURE DANS LE MOVE 4 :
+
+1️⃣ Credible alternative
+   → Alternative crédible et faisable
+
+2️⃣ How it works
+   → Comment ça fonctionne (mécanisme)
+
+3️⃣ Why it's safer/more effective
+   → Pourquoi c'est plus sûr/efficace
+
+4️⃣ Concrete steps/process
+   → Étapes concrètes et applicables
+
+5️⃣ Actors involved
+   → Acteurs impliqués (experts, institutions, gouvernements)
+
+6️⃣ Logic and evidence
+   → Logique et preuves à l'appui`
+  },
+  {
+    q: "MOVE 4 — Phrases pour INTRODUIRE UNE SOLUTION ? (EN + FR)",
+    a: `📝 PHRASES POUR INTRODUIRE UNE SOLUTION :
+
+1️⃣ "A safer alternative would be to..."
+   → Une alternative plus sûre serait de...
+
+2️⃣ "A more effective approach would be to..."
+   → Une approche plus efficace serait de...
+
+3️⃣ "One possible solution is to..."
+   → Une solution possible est de...
+
+4️⃣ "To mitigate these risks, [stakeholders] could..."
+   → Pour atténuer ces risques, [les parties prenantes] pourraient...`
+  },
+  {
+    q: "MOVE 4 — Phrases pour EXPLIQUER LE MÉCANISME ? (EN + FR)",
+    a: `📝 PHRASES POUR LE MÉCANISME :
+
+1️⃣ "In regulated settings, [measure] ensures that..."
+   → Dans des cadres réglementés, [mesure] garantit que...
+
+2️⃣ "This would work by..."
+   → Cela fonctionnerait en...
+
+3️⃣ "The process would involve..."
+   → Le processus impliquerait...
+
+4️⃣ "This system operates through..."
+   → Ce système fonctionne grâce à...
+
+5️⃣ "Implementation would require..."
+   → La mise en œuvre nécessiterait...`
+  },
+  {
+    q: "MOVE 4 — Phrases pour les BÉNÉFICES ? (EN + FR)",
+    a: `📝 PHRASES POUR LES BÉNÉFICES :
+
+1️⃣ "This approach would allow..., while reducing the risk of..."
+   → Cette approche permettrait..., tout en réduisant le risque de...
+
+2️⃣ "Such measures would help prevent..."
+   → De telles mesures aideraient à prévenir...
+
+3️⃣ "By implementing [solution], it would be possible to..."
+   → En mettant en œuvre [solution], il serait possible de...
+
+4️⃣ "The advantage of this approach is that..."
+   → L'avantage de cette approche est que...`
+  },
+  {
+    q: "MOVE 4 — Phrases pour les ACTEURS ? (EN + FR)",
+    a: `📝 PHRASES POUR LES ACTEURS :
+
+1️⃣ "Governments should consider implementing..."
+   → Les gouvernements devraient envisager de mettre en œuvre...
+
+2️⃣ "Educational institutions could play a role by..."
+   → Les établissements d'enseignement pourraient jouer un rôle en...
+
+3️⃣ "Healthcare professionals would be essential in..."
+   → Les professionnels de santé seraient essentiels pour...
+
+4️⃣ "Collaboration between [actors] would be necessary to..."
+   → Une collaboration entre [acteurs] serait nécessaire pour...`
+  },
+  {
+    q: "MOVE 4 — Comment faire la TRANSITION vers Move 5 ? (EN + FR)",
+    a: `📝 PHRASES DE TRANSITION MOVE 4 → MOVE 5 :
+
+1️⃣ "While these solutions offer promise, their effectiveness will depend on long-term commitment."
+   → Bien que ces solutions soient prometteuses, leur efficacité dépendra d'un engagement à long terme.
+
+2️⃣ "The success of these measures will ultimately rely on..."
+   → Le succès de ces mesures dépendra en fin de compte de...
+
+3️⃣ "Looking forward, it is clear that..."
+   → En regardant vers l'avenir, il est clair que...`
+  },
+
+  // ==========================================
+  // MOVE 5 — FORWARD LOOK / CONCLUSION
+  // ==========================================
+  {
+    q: "MOVE 5 : Quel est l'objectif ?",
+    a: `🎯 OBJECTIF DU MOVE 5 :
+
+→ CONCLURE en projetant vers le FUTUR
+
+→ RÉSUMER les points clés (sans répéter mot pour mot)
+
+→ Montrer l'IMPORTANCE FUTURE de l'enjeu
+
+→ Donner une VISION ÉQUILIBRÉE
+
+→ Terminer par une PHRASE FORTE et mémorable`
+  },
+  {
+    q: "MOVE 5 : Que doit-on inclure ? (5 éléments)",
+    a: `📋 À INCLURE DANS LE MOVE 5 :
+
+1️⃣ Neutral summary
+   → Résumé neutre des points essentiels
+
+2️⃣ Future importance
+   → Importance future de l'enjeu
+
+3️⃣ Call for action
+   → Appel à l'action (régulation, prudence, innovation)
+
+4️⃣ Balanced vision
+   → Vision équilibrée (opportunités + précautions)
+
+5️⃣ Strong final sentence
+   → Phrase finale forte et mémorable`
+  },
+  {
+    q: "MOVE 5 — Phrases pour la PROJECTION FUTURE ? (EN + FR)",
+    a: `📝 PHRASES POUR LA PROJECTION FUTURE :
+
+1️⃣ "In the future, it will be important to..."
+   → À l'avenir, il sera important de...
+
+2️⃣ "As [topic] continues to evolve, society will need to..."
+   → Alors que [sujet] continue d'évoluer, la société devra...
+
+3️⃣ "Looking ahead, it is essential that..."
+   → En regardant vers l'avenir, il est essentiel que...
+
+4️⃣ "The coming years will be critical in determining..."
+   → Les années à venir seront cruciales pour déterminer...`
+  },
+  {
+    q: "MOVE 5 — Phrases pour SOULIGNER L'IMPORTANCE ? (EN + FR)",
+    a: `📝 PHRASES POUR L'IMPORTANCE :
+
+1️⃣ "This issue highlights the need for..."
+   → Cette question met en évidence le besoin de...
+
+2️⃣ "The significance of this topic cannot be underestimated."
+   → L'importance de ce sujet ne peut être sous-estimée.
+
+3️⃣ "[Topic] will require careful consideration from all stakeholders."
+   → [Sujet] nécessitera une réflexion approfondie de toutes les parties prenantes.
+
+4️⃣ "The importance of addressing this issue cannot be overstated."
+   → L'importance de traiter cette question ne saurait être surestimée.`
+  },
+  {
+    q: "MOVE 5 — Phrases pour une CONCLUSION ÉQUILIBRÉE ? (EN + FR)",
+    a: `📝 PHRASES POUR CONCLUSION ÉQUILIBRÉE :
+
+1️⃣ "Overall, while [topic] may offer opportunities, it also requires..."
+   → Dans l'ensemble, bien que [sujet] puisse offrir des opportunités, il nécessite aussi...
+
+2️⃣ "Although [topic] presents challenges, it also offers potential benefits if managed properly."
+   → Bien que [sujet] présente des défis, il offre aussi des avantages potentiels s'il est bien géré.
+
+3️⃣ "Balancing [benefit] with [risk] will be essential."
+   → Équilibrer [avantage] avec [risque] sera essentiel.`
+  },
+  {
+    q: "MOVE 5 — Phrases FINALES FORTES ? (EN + FR)",
+    a: `📝 PHRASES FINALES FORTES :
+
+1️⃣ "By adopting safer and more responsible approaches, society can..."
+   → En adoptant des approches plus sûres et plus responsables, la société peut...
+
+2️⃣ "Ultimately, the key lies in finding a balance between..."
+   → En fin de compte, la clé réside dans la recherche d'un équilibre entre...
+
+3️⃣ "Only through collective effort can [goal] be achieved."
+   → Ce n'est que par un effort collectif que [objectif] peut être atteint.
+
+4️⃣ "The future of [topic] depends on the choices made today."
+   → L'avenir de [sujet] dépend des choix faits aujourd'hui.`
+  },
+
+  // ==========================================
+  // STRUCTURE TS-SS-EX-L
+  // ==========================================
+  {
+    q: "Que signifie TS-SS-EX-L ?",
+    a: `📐 STRUCTURE DE CHAQUE PARAGRAPHE :
+
+TS = Topic Sentence
+   → Phrase d'accroche (idée principale)
+
+SS = Supporting Sentences
+   → Phrases de soutien (explications)
+
+EX = Example(s)
+   → Exemple(s) concret(s)
+
+L = Linking Sentence
+   → Phrase de liaison (transition)
+
+🧠 Mnémotechnique : "The Student Explains, then Links"
+   → L'étudiant explique, puis fait le lien !`
+  },
+  {
+    q: "TS (Topic Sentence) : Qu'est-ce que c'est ?",
+    a: `📝 TOPIC SENTENCE (TS) :
+
+→ Phrase d'OUVERTURE du paragraphe
+
+→ Présente l'IDÉE PRINCIPALE
+
+→ Doit être CLAIRE, NEUTRE, DIRECTE
+
+⚠️ RÈGLE CRUCIALE :
+   Une seule idée par TS !
+   Ne jamais mélanger plusieurs idées !`
+  },
+  {
+    q: "SS (Supporting Sentences) : Qu'est-ce que c'est ?",
+    a: `📝 SUPPORTING SENTENCES (SS) :
+
+→ 2-3 phrases qui EXPLIQUENT et DÉVELOPPENT
+
+→ Donnent des DÉTAILS et MÉCANISMES
+
+→ Fournissent un RAISONNEMENT LOGIQUE
+
+→ Ajoutent du CONTEXTE supplémentaire
+
+→ Approfondissent l'idée du TS`
+  },
+  {
+    q: "EX (Example) : Qu'est-ce que c'est ?",
+    a: `📝 EXAMPLE (EX) :
+
+→ Illustration CONCRÈTE de l'argument
+
+Types d'exemples acceptés :
+• Cas réels
+• Statistiques
+• Études/recherches
+• Tendances observables
+• Exemples hypothétiques plausibles
+
+⚠️ SANS EXEMPLE = ARGUMENT VIDE !
+   Chaque paragraphe DOIT avoir un exemple !`
+  },
+  {
+    q: "L (Linking Sentence) : Qu'est-ce que c'est ?",
+    a: `📝 LINKING SENTENCE (L) :
+
+→ Phrase COURTE de transition
+
+→ Crée un PONT vers le paragraphe suivant
+
+→ Assure la FLUIDITÉ LOGIQUE
+
+→ Garantit la COHÉRENCE de l'essay
+
+Exemples de débuts :
+• "However, ..."
+• "Therefore, ..."
+• "This leads to ..."
+• "Nevertheless, ..."`
+  },
+  {
+    q: "Exemple COMPLET d'un paragraphe TS-SS-EX-L ?",
+    a: `📝 EXEMPLE COMPLET (Move 2 - Motivations) :
+
+TS: "One of the main reasons people turn to this practice is convenience."
+→ L'une des principales raisons... est la commodité.
+
+SS: "Modern lifestyles often leave little time for traditional methods, and technology offers immediate solutions. Furthermore, the perceived lower cost attracts individuals with limited budgets."
+→ Les modes de vie modernes... De plus, le coût perçu...
+
+EX: "For instance, studies show that 60% of users cite time-saving as their primary motivation."
+→ Par exemple, des études montrent que 60%...
+
+L: "However, this convenience comes with significant drawbacks that must be examined."
+→ Cependant, cette commodité s'accompagne d'inconvénients...`
+  },
+
+  // ==========================================
+  // VOCABULAIRE ACADÉMIQUE
+  // ==========================================
+  {
+    q: "Vocabulaire : Comment DÉFINIR un phénomène ? (7 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR DÉFINIR :
+
+1. refers to → fait référence à / désigne
+2. is defined as → est défini comme
+3. involves → implique / comporte
+4. consists of → consiste en / se compose de
+5. can be understood as → peut être compris comme
+6. encompasses → englobe
+7. describes → décrit`
+  },
+  {
+    q: "Vocabulaire : Comment donner le CONTEXTE ? (7 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR LE CONTEXTE :
+
+1. in recent years → ces dernières années
+2. over the past decade → au cours de la dernière décennie
+3. has become increasingly common → est devenu de plus en plus courant
+4. has gained attention → a attiré l'attention
+5. is widely discussed → est largement discuté
+6. has emerged as → est apparu comme
+7. has grown significantly → a considérablement augmenté`
+  },
+  {
+    q: "Vocabulaire : Comment exprimer les CAUSES ? (8 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR LES CAUSES :
+
+1. driven by → motivé par / poussé par
+2. influenced by → influencé par
+3. motivated by → motivé par
+4. due to → en raison de / dû à
+5. as a result of → à la suite de
+6. stems from → découle de / provient de
+7. attributed to → attribué à
+8. triggered by → déclenché par`
+  },
+  {
+    q: "Vocabulaire : Comment exprimer les RISQUES ? (8 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR LES RISQUES :
+
+1. poses challenges → pose des défis
+2. raises concerns → soulève des inquiétudes
+3. can lead to → peut mener à / conduire à
+4. may result in → peut entraîner
+5. has been linked to → a été lié à
+6. undermines → mine / sape / compromet
+7. jeopardizes → met en péril
+8. exacerbates → exacerbe / aggrave`
+  },
+  {
+    q: "Vocabulaire : Comment exprimer les SOLUTIONS ? (8 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR LES SOLUTIONS :
+
+1. an alternative would be → une alternative serait
+2. a structured approach involves → une approche structurée implique
+3. can help reduce → peut aider à réduire
+4. ensures that → garantit que
+5. could be addressed by → pourrait être traité par
+6. would mitigate → atténuerait
+7. enables → permet
+8. facilitates → facilite`
+  },
+  {
+    q: "Vocabulaire : Comment CONCLURE ? (7 expressions EN + FR)",
+    a: `📖 VOCABULAIRE POUR CONCLURE :
+
+1. in the future → à l'avenir
+2. overall → dans l'ensemble / globalement
+3. highlights the need for → met en évidence le besoin de
+4. will require careful consideration → nécessitera une réflexion approfondie
+5. ultimately → en fin de compte / finalement
+6. in summary → en résumé
+7. to conclude → pour conclure`
+  },
+
+  // ==========================================
+  // CONNECTEURS
+  // ==========================================
+  {
+    q: "Quelle est la mnémotechnique pour les 5 types de connecteurs ?",
+    a: `🧠 MNÉMOTECHNIQUE : "CADEC"
+
+C = Cause (cause → conséquence)
+A = Addition (ajouter une idée)
+D = Difference (contraste)
+E = Example (illustration)
+C = Conclusion (conclure)
+
+→ Les 5 familles de connecteurs à maîtriser !`
+  },
+  {
+    q: "Connecteurs : CAUSE → CONSÉQUENCE ? (7 connecteurs EN + FR)",
+    a: `🔗 CONNECTEURS CAUSE → CONSÉQUENCE :
+
+1. because → parce que (mid-sentence)
+2. due to → en raison de (mid-sentence)
+3. therefore → par conséquent (start)
+4. as a result → en conséquence (start)
+5. consequently → par conséquent (start)
+6. thus → ainsi (start)
+7. hence → d'où / par conséquent (start)`
+  },
+  {
+    q: "Connecteurs : ADDITION ? (6 connecteurs EN + FR)",
+    a: `🔗 CONNECTEURS D'ADDITION :
+
+1. furthermore → de plus / en outre (formal)
+2. in addition → de plus (formal)
+3. moreover → de plus / qui plus est (formal)
+4. additionally → de plus / en outre (formal)
+5. also → aussi / également (less formal)
+6. besides → en outre / par ailleurs (informal)
+
+⚠️ Préférer les formes formelles dans un essay !`
+  },
+  {
+    q: "Connecteurs : CONTRASTE ? (7 connecteurs EN + FR)",
+    a: `🔗 CONNECTEURS DE CONTRASTE :
+
+1. however → cependant / toutefois (start of new sentence)
+2. nevertheless → néanmoins (formal)
+3. on the other hand → d'un autre côté (alternative)
+4. although → bien que / quoique (same sentence)
+5. despite → malgré (+ noun/gerund)
+6. whereas → alors que / tandis que (comparison)
+7. while → tandis que (softer contrast)`
+  },
+  {
+    q: "Connecteurs : ILLUSTRATION / EXEMPLE ? (6 connecteurs EN + FR)",
+    a: `🔗 CONNECTEURS D'ILLUSTRATION :
+
+1. for example → par exemple (most common)
+2. for instance → par exemple (more formal)
+3. such as → tel que / comme (mid-sentence)
+4. to illustrate → pour illustrer (formal)
+5. namely → à savoir (specific)
+6. including → y compris (non-exhaustive list)`
+  },
+  {
+    q: "Connecteurs : CONCLUSION ? (6 connecteurs EN + FR)",
+    a: `🔗 CONNECTEURS DE CONCLUSION :
+
+1. in conclusion → en conclusion
+2. overall → dans l'ensemble
+3. ultimately → en fin de compte
+4. to sum up → pour résumer
+5. in summary → en résumé
+6. to conclude → pour conclure`
+  },
+  {
+    q: "Quelle est la différence entre 'however' et 'although' ?",
+    a: `🔗 DIFFÉRENCE HOWEVER vs ALTHOUGH :
+
+HOWEVER :
+→ Début de phrase / nouvelle idée
+→ "However, this is not always the case."
+→ Cependant, ce n'est pas toujours le cas.
+
+ALTHOUGH :
+→ Introduit une concession DANS LA MÊME phrase
+→ "Although this is common, it remains risky."
+→ Bien que ce soit courant, cela reste risqué.
+
+⚠️ Ne pas les interchanger !`
+  },
+  {
+    q: "Quelle est la différence entre 'furthermore' et 'moreover' ?",
+    a: `🔗 DIFFÉRENCE FURTHERMORE vs MOREOVER :
+
+→ Ils sont INTERCHANGEABLES !
+
+→ Les deux ajoutent une idée supplémentaire
+
+→ Les deux sont formels
+
+💡 CONSEIL :
+   Varier entre les deux pour éviter les répétitions !
+
+Exemple :
+"Furthermore, studies show... Moreover, experts argue..."`
+  },
+
+  // ==========================================
+  // ERREURS INTERDITES
+  // ==========================================
+  {
+    q: "Quelles sont les 10 erreurs INTERDITES dans un essay ?",
+    a: `❌ 10 ERREURS INTERDITES :
+
+1. Dire "I think", "I believe", "maybe"
+2. Donner son avis personnel
+3. Proposer une solution irréaliste
+4. Utiliser des contractions (don't, won't)
+5. Faire un paragraphe sans exemple
+6. Être vague ("it is good", "it is bad")
+7. Répéter le même argument
+8. Mélanger plusieurs idées dans un TS
+9. Oublier la Linking Sentence
+10. Conclure sans vision future`
+  },
+  {
+    q: "Pourquoi chaque paragraphe DOIT avoir un exemple ?",
+    a: `⚠️ IMPORTANCE DES EXEMPLES :
+
+SANS exemple = Affirmation VIDE
+
+Les exemples rendent l'argumentation :
+→ CONCRÈTE
+→ CRÉDIBLE
+→ VÉRIFIABLE
+→ PERSUASIVE
+
+💡 ASTUCE :
+Après chaque SS, demande-toi :
+"Peux-tu me donner un exemple concret ?"
+Si non → en ajouter un !`
+  },
+  {
+    q: "Pourquoi ne pas mélanger plusieurs idées dans un Topic Sentence ?",
+    a: `⚠️ RÈGLE DU TOPIC SENTENCE :
+
+UN TS = UNE SEULE IDÉE
+
+❌ MAUVAIS :
+"People do this because it's cheap and also because of social pressure and technology."
+→ 3 idées mélangées = confusion
+
+✅ BON :
+"One of the main reasons people do this is the lower cost."
+→ 1 idée claire = développement possible
+
+💡 Les autres idées → autres paragraphes ou SS`
+  },
+  {
+    q: "Pourquoi la solution doit-elle être RÉALISTE ?",
+    a: `⚠️ IMPORTANCE D'UNE SOLUTION RÉALISTE :
+
+Une solution naïve ou fantaisiste montre :
+→ Un MANQUE DE RÉFLEXION
+→ Une INCOMPRÉHENSION du sujet
+→ Un essay NON CRÉDIBLE
+
+✅ SOLUTION RÉALISTE :
+• Concrète et faisable
+• Avec des acteurs identifiés
+• Avec des étapes claires
+• Basée sur des preuves/logique
+
+❌ À ÉVITER :
+• "Everyone should just stop doing this"
+• "The government should ban everything"
+• Solutions magiques sans mécanisme`
+  },
+  {
+    q: "Quelles expressions sont INTERDITES dans un essay académique ?",
+    a: `❌ EXPRESSIONS INTERDITES :
+
+OPINIONS PERSONNELLES :
+• I think → ❌
+• I believe → ❌
+• In my opinion → ❌
+• I feel that → ❌
+• Maybe → ❌
+
+LANGAGE VAGUE :
+• It is good → ❌
+• It is bad → ❌
+• Things → ❌
+• Stuff → ❌
+
+LANGAGE INFORMEL :
+• A lot of → ❌ (use: many, numerous)
+• Kids → ❌ (use: children)
+• Gonna, wanna → ❌`
+  },
+
+  // ==========================================
+  // MÉTHODE EXPRESS
+  // ==========================================
+  {
+    q: "Méthode EXPRESS : Les 5 questions à se poser avant d'écrire ?",
+    a: `⚡ MÉTHODE EXPRESS - 5 QUESTIONS :
+
+1️⃣ C'EST QUOI ?
+   → Move 1 (définition + contexte)
+
+2️⃣ POURQUOI ÇA EXISTE ?
+   → Move 2 (2 motivations minimum)
+
+3️⃣ QUELS PROBLÈMES ?
+   → Move 3 (2 risques minimum)
+
+4️⃣ QUELLE SOLUTION ?
+   → Move 4 (1 solution réaliste)
+
+5️⃣ ET APRÈS ?
+   → Move 5 (vision future)
+
+💡 Répondre à ces 5 questions = Essay structuré !`
+  },
+  {
+    q: "CHECKLIST FINALE avant de rendre son essay ?",
+    a: `✅ CHECKLIST FINALE :
+
+☐ Chaque paragraphe a un TS clair ?
+☐ Chaque paragraphe a au moins 1 exemple ?
+☐ Chaque paragraphe se termine par une transition ?
+☐ Aucun "I think" ou opinion personnelle ?
+☐ Aucune contraction ?
+☐ La solution est réaliste ?
+☐ La conclusion parle du futur ?
+☐ Les connecteurs sont variés ?
+☐ Le vocabulaire est académique ?
+☐ La structure TS-SS-EX-L est respectée ?`
+  },
+
+  // ==========================================
+  // PLAN COMPLET DE L'ESSAY
+  // ==========================================
+  {
+    q: "Plan COMPLET de l'INTRODUCTION (Move 1) ?",
+    a: `📋 INTRODUCTION (Move 1) - 1 paragraphe :
+
+1️⃣ DEFINITION du phénomène
+   → "[Topic] refers to..."
+
+2️⃣ CONTEXTE global
+   → "In recent years..."
+
+3️⃣ ÉVOLUTION récente
+   → "This phenomenon has emerged..."
+
+4️⃣ PERTINENCE aujourd'hui
+   → "This development has raised..."
+
+5️⃣ TRANSITION vers Move 2
+   → "To understand this phenomenon..."`
+  },
+  {
+    q: "Plan COMPLET du BODY PARAGRAPH 1 (Move 2 - Motivations) ?",
+    a: `📋 BODY PARAGRAPH 1 (Move 2) :
+
+TS = Pourquoi les gens font ça
+   → "One of the main reasons people [do this] is..."
+
+SS = Motivations variées expliquées
+   → "This is because... Furthermore..."
+
+EX = Situation concrète
+   → "For example, studies show that..."
+
+L = Transition vers les risques
+   → "However, despite these benefits, significant concerns have emerged."`
+  },
+  {
+    q: "Plan COMPLET du BODY PARAGRAPH 2 (Move 3 - Risks) ?",
+    a: `📋 BODY PARAGRAPH 2 (Move 3) :
+
+TS = Annoncer le problème
+   → "However, this practice can create serious risks..."
+
+SS = Expliquer le danger + conséquences
+   → "A key concern is... This can lead to..."
+
+EX = Exemple concret
+   → "For instance, research has shown that..."
+
+L = Transition vers la solution
+   → "To address these challenges, a more structured approach is necessary."`
+  },
+  {
+    q: "Plan COMPLET du BODY PARAGRAPH 3 (Move 4 - Solution) ?",
+    a: `📋 BODY PARAGRAPH 3 (Move 4) :
+
+TS = Solution générale
+   → "A safer alternative would be to..."
+
+SS = Fonctionnement + bénéfices
+   → "This would work by... The advantage is..."
+
+EX = Cas / illustration
+   → "For example, in countries where this approach has been implemented..."
+
+L = Ouverture vers conclusion
+   → "While these solutions offer promise, their effectiveness will depend on..."`
+  },
+  {
+    q: "Plan COMPLET de la CONCLUSION (Move 5) ?",
+    a: `📋 CONCLUSION (Move 5) :
+
+1️⃣ RÉSUMÉ bref
+   → "Overall, this essay has examined..."
+   (Sans répéter mot pour mot !)
+
+2️⃣ NÉCESSITÉ future
+   → "In the future, it will be important to..."
+
+3️⃣ IMPACT à long terme
+   → "The significance of this issue cannot be underestimated."
+
+4️⃣ VISION ÉQUILIBRÉE
+   → "While [topic] may offer opportunities, it also requires..."
+
+5️⃣ PHRASE FINALE FORTE
+   → "The future of [topic] depends on the choices made today."`
+  },
+
+  // ==========================================
+  // TRADUCTIONS ESSENTIELLES
+  // ==========================================
+  {
+    q: "Traduction : 'In recent years, there has been increasing attention to...'",
+    a: `🔤 TRADUCTION :
+
+EN: "In recent years, there has been increasing attention to..."
+
+FR: "Ces dernières années, une attention croissante a été portée à..."
+
+💡 USAGE : Move 1 - pour introduire le contexte et montrer que le sujet est actuel.`
+  },
+  {
+    q: "Traduction : 'One of the main reasons people [do this] is...'",
+    a: `🔤 TRADUCTION :
+
+EN: "One of the main reasons people [do this] is..."
+
+FR: "L'une des principales raisons pour lesquelles les gens [font cela] est..."
+
+💡 USAGE : Move 2 - pour introduire la motivation principale.`
+  },
+  {
+    q: "Traduction : 'However, this practice can create serious risks such as...'",
+    a: `🔤 TRADUCTION :
+
+EN: "However, this practice can create serious risks such as..."
+
+FR: "Cependant, cette pratique peut créer des risques sérieux tels que..."
+
+💡 USAGE : Move 3 - pour introduire les problèmes après avoir présenté les motivations.`
+  },
+  {
+    q: "Traduction : 'A safer alternative would be to...'",
+    a: `🔤 TRADUCTION :
+
+EN: "A safer alternative would be to..."
+
+FR: "Une alternative plus sûre serait de..."
+
+💡 USAGE : Move 4 - pour introduire la solution proposée.`
+  },
+  {
+    q: "Traduction : 'In the future, it will be important to...'",
+    a: `🔤 TRADUCTION :
+
+EN: "In the future, it will be important to..."
+
+FR: "À l'avenir, il sera important de..."
+
+💡 USAGE : Move 5 - pour projeter vers le futur dans la conclusion.`
+  },
+  {
+    q: "Traduction : 'This can lead to..., which may result in...'",
+    a: `🔤 TRADUCTION :
+
+EN: "This can lead to..., which may result in..."
+
+FR: "Cela peut mener à..., ce qui peut entraîner..."
+
+💡 USAGE : Move 3 - pour montrer la chaîne de conséquences.`
+  },
+  {
+    q: "Traduction : 'By adopting safer and more responsible approaches, society can...'",
+    a: `🔤 TRADUCTION :
+
+EN: "By adopting safer and more responsible approaches, society can..."
+
+FR: "En adoptant des approches plus sûres et plus responsables, la société peut..."
+
+💡 USAGE : Move 5 - phrase finale forte.`
+  },
+  {
+    q: "Traduction : 'Overall, while [topic] may offer opportunities, it also requires...'",
+    a: `🔤 TRADUCTION :
+
+EN: "Overall, while [topic] may offer opportunities, it also requires..."
+
+FR: "Dans l'ensemble, bien que [sujet] puisse offrir des opportunités, il nécessite aussi..."
+
+💡 USAGE : Move 5 - vision équilibrée dans la conclusion.`
+  },
+
+  // ==========================================
+  // QUESTIONS DE RÉVISION AVANCÉES
+  // ==========================================
+  {
+    q: "Comment commencer un essay sur N'IMPORTE QUEL sujet ?",
+    a: `📝 FORMULE UNIVERSELLE POUR COMMENCER :
+
+"[Topic] refers to [définition simple]. In recent years, this phenomenon has gained considerable attention due to [raison]. This development has raised important questions about [enjeu]. To understand [topic], it is essential to examine the underlying motivations."
+
+💡 Cette formule fonctionne pour TOUS les sujets !
+
+Remplace simplement :
+• [Topic] par ton sujet
+• [définition simple] par une explication claire
+• [raison] par le contexte actuel
+• [enjeu] par les questions soulevées`
+  },
+  {
+    q: "Comment finir un essay de manière MÉMORABLE ?",
+    a: `📝 FORMULES POUR FINIR DE MANIÈRE MÉMORABLE :
+
+1️⃣ Vision future :
+"The future of [topic] depends on the choices made today."
+
+2️⃣ Appel à l'action :
+"Only through collective effort can [goal] be achieved."
+
+3️⃣ Équilibre :
+"Ultimately, the key lies in finding a balance between [X] and [Y]."
+
+4️⃣ Responsabilité :
+"By adopting safer approaches, society can benefit while minimizing potential harm."
+
+💡 Choisir UNE formule forte et l'adapter au sujet !`
+  },
+  {
+    q: "Comment VARIER son vocabulaire dans un essay ?",
+    a: `📝 CONSEILS POUR VARIER LE VOCABULAIRE :
+
+POUR "IMPORTANT" :
+• significant
+• crucial
+• essential
+• vital
+• key
+
+POUR "PROBLEM" :
+• issue
+• challenge
+• concern
+• difficulty
+• obstacle
+
+POUR "INCREASE" :
+• rise
+• growth
+• surge
+• expansion
+• escalation
+
+POUR "BECAUSE" :
+• due to
+• as a result of
+• owing to
+• on account of
+• stemming from
+
+💡 Ne jamais répéter le même mot 2 fois de suite !`
+  },
+  {
+    q: "Comment s'assurer que son essay est COHÉRENT ?",
+    a: `📝 CHECKLIST DE COHÉRENCE :
+
+1️⃣ CHAQUE PARAGRAPHE suit TS-SS-EX-L ?
+   → Vérifier la structure interne
+
+2️⃣ Les TRANSITIONS sont présentes ?
+   → Linking sentences entre chaque Move
+
+3️⃣ L'ORDRE LOGIQUE est respecté ?
+   → Intro → Motivations → Risques → Solution → Conclusion
+
+4️⃣ Pas de CONTRADICTIONS ?
+   → Les arguments se suivent logiquement
+
+5️⃣ Le VOCABULAIRE est cohérent ?
+   → Utiliser les mêmes termes pour les mêmes concepts
+
+6️⃣ Le TON reste NEUTRE tout au long ?
+   → Pas d'opinion personnelle qui apparaît`
+  },
+  {
+    q: "Quels VERBES utiliser pour rester neutre et académique ?",
+    a: `📝 VERBES NEUTRES ET ACADÉMIQUES :
+
+POUR RAPPORTER :
+• suggests → suggère
+• indicates → indique
+• demonstrates → démontre
+• reveals → révèle
+• shows → montre
+
+POUR ARGUMENTER :
+• argues → soutient
+• claims → affirme
+• contends → prétend
+• asserts → affirme
+• maintains → maintient
+
+POUR ANALYSER :
+• examines → examine
+• explores → explore
+• investigates → étudie
+• assesses → évalue
+• considers → considère
+
+💡 Ces verbes permettent de présenter des idées SANS donner son avis !`
+  },
+  {
+    q: "Comment gérer un sujet qu'on ne connaît PAS BIEN ?",
+    a: `📝 STRATÉGIE POUR UN SUJET INCONNU :
+
+1️⃣ DÉFINIR de manière générale
+   → "[Topic] refers to [description simple basée sur le titre]"
+
+2️⃣ CONTEXTE UNIVERSEL
+   → "In recent years, this has become increasingly common/discussed..."
+
+3️⃣ MOTIVATIONS GÉNÉRIQUES
+   → Commodité (convenience)
+   → Coût (cost)
+   → Accessibilité (accessibility)
+   → Pression sociale (social pressure)
+
+4️⃣ RISQUES GÉNÉRIQUES
+   → Santé (health)
+   → Sécurité (safety)
+   → Qualité (quality)
+   → Régulation (lack of regulation)
+
+5️⃣ SOLUTIONS GÉNÉRIQUES
+   → Éducation
+   → Régulation
+   → Sensibilisation
+   → Alternatives encadrées
+
+💡 Cette structure fonctionne pour TOUT sujet !`
+  },
+
+  // ==========================================
+  // TEMPLATES PAR DOMAINE
+  // ==========================================
+  {
+    q: "Comment traiter un sujet sur la TECHNOLOGIE ?",
+    a: `📝 TEMPLATE POUR SUJET TECHNOLOGIE :
+
+MOVE 1 - DÉFINITION :
+"[Technology] refers to [simple definition]. Over the past decade, its adoption has increased significantly."
+
+MOVE 2 - MOTIVATIONS :
+• Convenience / Commodité
+• Efficiency / Efficacité
+• Cost reduction / Réduction des coûts
+• Global connectivity / Connectivité mondiale
+
+MOVE 3 - RISQUES :
+• Privacy concerns / Vie privée
+• Security issues / Sécurité
+• Digital divide / Fracture numérique
+• Addiction / Dépendance
+
+MOVE 4 - SOLUTIONS :
+• Regulation / Régulation
+• Digital literacy / Éducation numérique
+• Ethical guidelines / Directives éthiques
+
+MOVE 5 - CONCLUSION :
+Balance between innovation and responsibility.`
+  },
+  {
+    q: "Comment traiter un sujet sur la SANTÉ ?",
+    a: `📝 TEMPLATE POUR SUJET SANTÉ :
+
+MOVE 1 - DÉFINITION :
+"[Health topic] refers to [definition]. In recent years, this has become a significant public health concern."
+
+MOVE 2 - MOTIVATIONS :
+• Accessibility / Accessibilité
+• Cost / Coût
+• Convenience / Commodité
+• Lack of alternatives / Manque d'alternatives
+
+MOVE 3 - RISQUES :
+• Health risks / Risques pour la santé
+• Safety concerns / Préoccupations de sécurité
+• Lack of regulation / Manque de régulation
+• Long-term effects / Effets à long terme
+
+MOVE 4 - SOLUTIONS :
+• Healthcare access / Accès aux soins
+• Education / Éducation
+• Professional supervision / Supervision professionnelle
+
+MOVE 5 - CONCLUSION :
+Importance of balancing access with safety.`
+  },
+  {
+    q: "Comment traiter un sujet sur l'ENVIRONNEMENT ?",
+    a: `📝 TEMPLATE POUR SUJET ENVIRONNEMENT :
+
+MOVE 1 - DÉFINITION :
+"[Environmental issue] refers to [definition]. This has emerged as one of the most pressing challenges of our time."
+
+MOVE 2 - MOTIVATIONS (pourquoi le problème existe) :
+• Economic growth / Croissance économique
+• Consumer demand / Demande des consommateurs
+• Convenience / Commodité
+• Lack of awareness / Manque de sensibilisation
+
+MOVE 3 - RISQUES :
+• Environmental degradation / Dégradation environnementale
+• Health impacts / Impacts sur la santé
+• Loss of biodiversity / Perte de biodiversité
+• Climate change / Changement climatique
+
+MOVE 4 - SOLUTIONS :
+• Sustainable practices / Pratiques durables
+• Policy changes / Changements de politiques
+• Individual responsibility / Responsabilité individuelle
+
+MOVE 5 - CONCLUSION :
+Collective action for future generations.`
+  },
+  {
+    q: "Comment traiter un sujet sur l'ÉDUCATION ?",
+    a: `📝 TEMPLATE POUR SUJET ÉDUCATION :
+
+MOVE 1 - DÉFINITION :
+"[Educational topic] refers to [definition]. This approach has gained significant attention in educational discourse."
+
+MOVE 2 - MOTIVATIONS :
+• Accessibility / Accessibilité
+• Flexibility / Flexibilité
+• Cost-effectiveness / Rentabilité
+• Personalization / Personnalisation
+
+MOVE 3 - RISQUES :
+• Quality concerns / Problèmes de qualité
+• Lack of interaction / Manque d'interaction
+• Digital divide / Fracture numérique
+• Assessment challenges / Défis d'évaluation
+
+MOVE 4 - SOLUTIONS :
+• Hybrid models / Modèles hybrides
+• Teacher training / Formation des enseignants
+• Quality standards / Normes de qualité
+
+MOVE 5 - CONCLUSION :
+Adapting education for changing needs.`
+  },
+  {
+    q: "Comment traiter un sujet SOCIAL ?",
+    a: `📝 TEMPLATE POUR SUJET SOCIAL :
+
+MOVE 1 - DÉFINITION :
+"[Social phenomenon] refers to [definition]. This trend has become increasingly prevalent in contemporary society."
+
+MOVE 2 - MOTIVATIONS :
+• Social pressure / Pression sociale
+• Identity / Identité
+• Belonging / Appartenance
+• Economic factors / Facteurs économiques
+
+MOVE 3 - RISQUES :
+• Mental health / Santé mentale
+• Social isolation / Isolement social
+• Inequality / Inégalité
+• Loss of traditional values / Perte de valeurs traditionnelles
+
+MOVE 4 - SOLUTIONS :
+• Community support / Soutien communautaire
+• Policy interventions / Interventions politiques
+• Education and awareness / Éducation et sensibilisation
+
+MOVE 5 - CONCLUSION :
+Building a more inclusive and supportive society.`
+  },
+
+  // ==========================================
+  // EXPRESSIONS SUPPLÉMENTAIRES
+  // ==========================================
+  {
+    q: "Move 1 : 5 autres façons d'introduire un CONTEXTE ?",
+    a: `📝 AUTRES PHRASES POUR LE CONTEXTE (Move 1) :
+
+1️⃣ "The phenomenon of [topic] has attracted increasing interest..."
+   → Le phénomène de [sujet] a suscité un intérêt croissant...
+
+2️⃣ "[Topic] has become a subject of considerable debate..."
+   → [Sujet] est devenu un sujet de débat considérable...
+
+3️⃣ "The prevalence of [topic] has grown substantially..."
+   → La prévalence de [sujet] a considérablement augmenté...
+
+4️⃣ "[Topic] represents a significant development in..."
+   → [Sujet] représente une évolution significative dans...
+
+5️⃣ "The emergence of [topic] has transformed..."
+   → L'émergence de [sujet] a transformé...`
+  },
+  {
+    q: "Move 2 : 5 autres façons d'introduire des MOTIVATIONS ?",
+    a: `📝 AUTRES PHRASES POUR LES MOTIVATIONS (Move 2) :
+
+1️⃣ "A significant driver of this trend is..."
+   → Un moteur significatif de cette tendance est...
+
+2️⃣ "Many individuals are attracted to [topic] because..."
+   → De nombreux individus sont attirés par [sujet] parce que...
+
+3️⃣ "The appeal of [topic] lies in..."
+   → L'attrait de [sujet] réside dans...
+
+4️⃣ "This behavior can be explained by..."
+   → Ce comportement peut s'expliquer par...
+
+5️⃣ "Several factors account for the popularity of..."
+   → Plusieurs facteurs expliquent la popularité de...`
+  },
+  {
+    q: "Move 3 : 5 autres façons d'introduire des RISQUES ?",
+    a: `📝 AUTRES PHRASES POUR LES RISQUES (Move 3) :
+
+1️⃣ "A major drawback of [topic] is..."
+   → Un inconvénient majeur de [sujet] est...
+
+2️⃣ "One of the most pressing concerns is..."
+   → L'une des préoccupations les plus urgentes est...
+
+3️⃣ "[Topic] has been associated with numerous problems, including..."
+   → [Sujet] a été associé à de nombreux problèmes, notamment...
+
+4️⃣ "The dangers of [topic] should not be underestimated."
+   → Les dangers de [sujet] ne doivent pas être sous-estimés.
+
+5️⃣ "Serious questions have been raised about..."
+   → De sérieuses questions ont été soulevées concernant...`
+  },
+  {
+    q: "Move 4 : 5 autres façons d'introduire des SOLUTIONS ?",
+    a: `📝 AUTRES PHRASES POUR LES SOLUTIONS (Move 4) :
+
+1️⃣ "A viable solution would involve..."
+   → Une solution viable impliquerait...
+
+2️⃣ "These issues could be addressed through..."
+   → Ces problèmes pourraient être traités par...
+
+3️⃣ "An effective strategy would be to..."
+   → Une stratégie efficace serait de...
+
+4️⃣ "To remedy this situation, it is necessary to..."
+   → Pour remédier à cette situation, il est nécessaire de...
+
+5️⃣ "A comprehensive approach should include..."
+   → Une approche globale devrait inclure...`
+  },
+  {
+    q: "Move 5 : 5 autres façons de CONCLURE ?",
+    a: `📝 AUTRES PHRASES POUR CONCLURE (Move 5) :
+
+1️⃣ "In light of the evidence presented, it is clear that..."
+   → À la lumière des preuves présentées, il est clair que...
+
+2️⃣ "The analysis above demonstrates the importance of..."
+   → L'analyse ci-dessus démontre l'importance de...
+
+3️⃣ "Moving forward, stakeholders must prioritize..."
+   → À l'avenir, les parties prenantes doivent prioriser...
+
+4️⃣ "The implications of this issue extend beyond..."
+   → Les implications de cette question s'étendent au-delà de...
+
+5️⃣ "Addressing this challenge will require sustained effort from..."
+   → Relever ce défi nécessitera un effort soutenu de...`
+  }
+];
+
+/* =============================
+   FLASHCARDS — État & Logique
+   ============================= */
+let state = {
+  order: CARDS.map((_,i)=>i),
+  i: 0,
+  score: 0,
+  again: new Set(),
+  flipped: false,
+  onlyTodo: false
+};
+
+const els = {
+  q: $('#q'),
+  a: $('#a'),
+  card: $('#card'),
+  score: $('#score'),
+  index: $('#index'),
+  total: $('#total'),
+  todo: $('#todo'),
+  bar: $('#bar'),
+  onlyTodo: $('#onlyTodo')
+};
+
+els.total.textContent = state.order.length.toString();
+
+function currentIndex(){ return state.order[state.i] ?? 0; }
+function currentCard(){ return CARDS[currentIndex()]; }
+
+function renderCard(){
+  const c = currentCard();
+  if(!c || state.order.length === 0) {
+    els.q.textContent = "🎉 Toutes les cartes 'à revoir' sont maîtrisées !";
+    els.a.textContent = "Décoche le filtre ou mélange pour recommencer.";
+  } else {
+    els.q.textContent = c.q;
+    els.a.textContent = c.a;
+  }
+  els.index.textContent = (state.i+1).toString();
+  els.total.textContent = state.order.length.toString();
+  els.score.textContent = state.score.toString();
+  els.todo.textContent = state.again.size.toString();
+  const progress = state.order.length > 0 ? ((state.i) / state.order.length) * 100 : 100;
+  els.bar.style.width = Math.max(4, progress).toFixed(1) + '%';
+  state.flipped = false;
+  els.card.classList.remove('is-flipped');
+}
+
+function nextCard(){
+  if(state.order.length === 0) return;
+  if(state.i < state.order.length - 1){
+    state.i++;
+  } else {
+    state.i = 0;
+  }
+  renderCard();
+}
+
+function prevCard(){
+  if(state.order.length === 0) return;
+  if(state.i > 0){
+    state.i--;
+  } else {
+    state.i = state.order.length-1;
+  }
+  renderCard();
+}
+
+function flip(){
+  state.flipped = !state.flipped;
+  els.card.classList.toggle('is-flipped');
+}
+
+function shuffle(){
+  state.order = CARDS.map((_,i)=>i);
+  for(let i=state.order.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  }
+  state.i = 0;
+  state.onlyTodo = false;
+  if(els.onlyTodo) els.onlyTodo.checked = false;
+  renderCard();
+}
+
+function setOnlyTodo(on){
+  state.onlyTodo = on;
+  if(on){
+    const arr = Array.from(state.again);
+    state.order = arr.length ? arr : [];
+  }else{
+    state.order = CARDS.map((_,i)=>i);
+  }
+  state.i = 0;
+  renderCard();
+}
+
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+// Actions boutons
+$('#btnFlip')?.addEventListener('click', flip);
+$('#card')?.addEventListener('click', flip);
+$('#btnNext')?.addEventListener('click', nextCard);
+$('#btnPrev')?.addEventListener('click', prevCard);
+$('#btnShuffle')?.addEventListener('click', shuffle);
+$('#btnSpeak')?.addEventListener('click', ()=> speak(state.flipped ? els.a.textContent : els.q.textContent));
+els.onlyTodo?.addEventListener('change', e=> setOnlyTodo(e.target.checked));
+
+$('#btnKnow')?.addEventListener('click', ()=>{
+  state.score++;
+  state.again.delete(currentIndex());
+  nextCard();
+});
+
+$('#btnAgain')?.addEventListener('click', ()=>{
+  state.again.add(currentIndex());
+  nextCard();
+});
+
+// Raccourcis clavier
+window.addEventListener('keydown', (e)=>{
+  if(['INPUT','TEXTAREA'].includes((e.target||{}).tagName)) return;
+  if(e.code==='Space'){
+    e.preventDefault();
+    flip();
+  } else if(e.key==='ArrowRight'){
+    nextCard();
+  } else if(e.key==='ArrowLeft'){
+    prevCard();
+  } else if(e.key.toLowerCase()==='j'){
+    state.score++;
+    state.again.delete(currentIndex());
+    nextCard();
+  } else if(e.key.toLowerCase()==='k'){
+    state.again.add(currentIndex());
+    nextCard();
+  }
+});
+
+// Init
+renderCard();
+</script>
+</body>
+</html>
